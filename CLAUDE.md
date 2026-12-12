@@ -155,11 +155,12 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 - Groupes de substitution :
   - **whiskey américain** = bourbon, rye, Tennessee, blended, y compris Crown Royal (canadien) ; **scotch** à part ; **irlandais** à part ;
   - **rhum blanc** / **rhum ambré** (vieux, brun, jamaïcain, agricole, 151) ;
-  - **brandy** = cognac et brandy (calvados à part) ;
+  - **cognac** = cognac, brandy **et armagnac** (calvados à part). Le groupe s'appelait « brandy » ; renommé « Cognac » à la demande de l'utilisateur (2026-12-12), armagnac ajouté. Les bars enregistrés avec l'ancien identifiant `brandy` sont convertis automatiquement (`src/logic/stockage.ts`) ;
   - **triple sec** = Cointreau, triple sec, curaçao orange **et Grand Marnier**.
 - Jus : citron et citron vert (jus ou fruit) = **frais** ; jus d'orange, d'ananas, de pamplemousse, de cranberry = **softs** (§2.7) ; orange ou ananas en morceaux = **frais**.
 - Lignes TheCocktailDB de type zeste / cerise / olive / muscade = **garnitures** (texte), conformément au §2.8.
 - Catégories : vermouths / apéritifs / amers → « liqueur » ; vins, effervescents, porto, xérès, bière → « alcool de base ».
+- **Ingrédients ajoutés sans recette** (demande de l'utilisateur, 2026-12-12) : génépi, limoncello (liqueurs) ; amandes, noix, pomme, banane, céleri — les aliments (frais) ; cannelle (placard). Aucune recette des sources ne les utilise : ils sont à cocher mais ne débloquent rien tant qu'aucune recette (manuelle, fournie par l'utilisateur) ne les demande.
 - Relecture déléguée (2026-11-05 : « je te fais confiance, fais tout sans me demander confirmation ») :
   - **B-52 conservé** (c'est un shot) : doses en fractions du verre, gardées en texte (« ⅓ du verre ») ;
   - Quarter Deck : « 1 1/2 » de rhum lu comme 1 1/2 oz = 45 ml ;

@@ -37,3 +37,12 @@ describe("sauvegarde du bar dans un fichier", () => {
     expect(() => importerBar('{"bar":["gin"]}', new Set(["gin"]))).toThrow(/sauvegarde/);
   });
 });
+
+describe("groupes renommés", () => {
+  it("convertit l'ancien « brandy » en « cognac » (bar enregistré et sauvegarde)", () => {
+    const s = memoire();
+    s.setItem("app-cocktails:bar:v1", JSON.stringify(["brandy", "gin"]));
+    expect([...lireBar(new Set(["cognac", "gin"]), s)].sort()).toEqual(["cognac", "gin"]);
+    expect([...importerBar(JSON.stringify({ app: "bar-a-cocktails", version: 1, bar: ["brandy"] }), new Set(["cognac"]))]).toEqual(["cognac"]);
+  });
+});
