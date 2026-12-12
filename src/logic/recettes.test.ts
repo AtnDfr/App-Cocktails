@@ -27,11 +27,11 @@ describe("trouverIngredient", () => {
 describe("lignesDepuisSaisie", () => {
   it("relie ce qui est dans la liste, garde le reste en libre, ignore les lignes vides", () => {
     expect(lignesDepuisSaisie([
-      { texte: "Gin", ml: "40" },
-      { texte: "Sirop maison", ml: "" },
-      { texte: "", ml: "" },
-      { texte: "cointreau", ml: "12,5" },
-      { texte: "", ml: "10" },
+      { texte: "Gin", cl: "4" },
+      { texte: "Sirop maison", cl: "" },
+      { texte: "", cl: "" },
+      { texte: "cointreau", cl: "1,25" },
+      { texte: "", cl: "1" },
     ], ingredients)).toEqual([
       { ingredient: "gin", ml: 40 },
       { nomLibre: "Sirop maison", ml: null },
@@ -40,7 +40,7 @@ describe("lignesDepuisSaisie", () => {
     ]);
   });
   it("ignore une dose invalide", () => {
-    expect(lignesDepuisSaisie([{ texte: "Gin", ml: "abc" }, { texte: "Gin", ml: "-5" }], ingredients)).toEqual([{ ingredient: "gin", ml: null }, { ingredient: "gin", ml: null }]);
+    expect(lignesDepuisSaisie([{ texte: "Gin", cl: "abc" }, { texte: "Gin", cl: "-5" }], ingredients)).toEqual([{ ingredient: "gin", ml: null }, { ingredient: "gin", ml: null }]);
   });
 });
 

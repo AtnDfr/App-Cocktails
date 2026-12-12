@@ -1,5 +1,5 @@
 import { classer, manquants } from "../logic/bar.ts";
-import { auHasard, doseAffichee, PORTIONS } from "../logic/portions.ts";
+import { auHasard, doseAffichee, enCl, PORTIONS } from "../logic/portions.ts";
 import { useBar } from "./contexte.tsx";
 import { lien } from "./routes.ts";
 
@@ -75,7 +75,7 @@ export function FicheCocktail({ id, surprise = false }: { id: string; surprise?:
               if (l.nomLibre !== undefined) {
                 return (
                   <li key={i} className="ligne libre">
-                    <span className="dose">{l.ml !== null ? <>{l.ml * personnes}<small> ml</small></> : ""}</span>
+                    <span className="dose">{l.ml !== null ? <>{enCl(l.ml * personnes)}<small> cl</small></> : ""}</span>
                     <span className="ingredient"><span className="principal">{l.nomLibre}</span></span>
                     <span className="etat"><span className="note" title="Ingrédient saisi à la main : il ne compte pas pour ton bar">hors liste</span></span>
                   </li>
@@ -88,7 +88,7 @@ export function FicheCocktail({ id, surprise = false }: { id: string; surprise?:
               const etat = present ? "present" : l.optionnel ? "facultatif" : "absent";
               return (
                 <li key={i} className={`ligne ${etat}`}>
-                  <span className="dose">{l.ml !== null ? <>{l.ml * personnes}<small> ml</small></> : doseAffichee(l, personnes)}</span>
+                  <span className="dose">{l.ml !== null ? <>{enCl(l.ml * personnes)}<small> cl</small></> : doseAffichee(l, personnes)}</span>
                   <span className="ingredient">
                     <span className="principal">{nom.principal}</span>
                     {nom.precision && <span className="precision">{nom.precision}</span>}

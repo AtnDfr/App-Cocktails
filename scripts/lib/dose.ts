@@ -1,32 +1,48 @@
 /**
- * Conversion des doses en millilitres, selon les règles de CLAUDE.md §2.1 :
- *   1 oz = 30 ml · 1 cl = 10 ml · 1 trait (dash) ≈ 1 ml · 1 cuillère de bar = 5 ml
- *   Valeur non entière → multiple de 5 ml supérieur (traits et cuillères non arrondis).
+ * Conversion des doses, selon les règles de CLAUDE.md §2.1 (révisées par l'utilisateur le 2026-12-12) :
+ *   - dose déjà en ml ou en cl dans la source → valeur exacte, sans arrondi (1 cl = 10 ml) ;
+ *   - dose en oz ou en shot (1 oz = 1 shot = 30 ml) → arrondie au multiple de 5 ml le plus proche ;
+ *   - traits (dash), cuillères à café, à soupe et de bar, « splash » → laissés dans leur unité,
+ *     en texte français (« ½ cuillère à café », « 2 traits ») : pas de conversion en ml.
+ * Les quantités sont stockées en ml ; l'appli les affiche en cl.
  * Toute dose non reconnue est marquée « à vérifier » : on ne devine jamais.
- *
- * Compléments validés par l'utilisateur :
- *   1 shot = 30 ml · cuillère à café (tsp) = 5 ml · cuillère à soupe (tbsp) = 15 ml,
- *   avec arrondi au multiple de 5 supérieur pour les fractions (½ c. à café → 5 ml).
- *   Les doses en « parts » (proportions) ne sont pas converties.
+ * Les doses en « parts » (proportions) ne sont pas converties.
  */
 
 export type Dose =
   | { kind: "ml"; ml: number; raw: string; note?: string }
-  | { kind: "texte"; raw: string }
+  /** `fr` : texte français déjà formé (cuillères, traits), sinon traduit via data/traductions/doses-texte.json. */
+  | { kind: "texte"; raw: string; fr?: string }
   | { kind: "a_verifier"; raw: string; raison: string; proposition_ml?: number };
 
-/** Unités convertibles : facteur en ml, et si la valeur doit être arrondie au multiple de 5. */
-const UNITS: { re: RegExp; ml: number; round5: boolean }[] = [
-  { re: /^(ml|millilit(er|re)s?)\b/i, ml: 1, round5: true },
-  { re: /^cl\b/i, ml: 10, round5: true },
-  { re: /^dl\b/i, ml: 100, round5: true },
-  { re: /^(oz|ounces?)\b\.?/i, ml: 30, round5: true },
-  { re: /^(dash(es)?|traits?)\b/i, ml: 1, round5: false },
-  { re: /^(bar ?spoons?|barspoons?|cuill[eè]res? de bar)\b/i, ml: 5, round5: false },
-  { re: /^shots?\b/i, ml: 30, round5: true },
-  { re: /^(tsp|teaspoons?)\b\.?/i, ml: 5, round5: true },
-  { re: /^(tbsp|tblsp|tablespoons?)\b\.?/i, ml: 15, round5: true },
+type Unite =
+  | { re: RegExp; mode: "exact" | "proche"; ml: number }
+  | { re: RegExp; mode: "texte"; singulier: string; pluriel: string };
+
+/** Unités reconnues : converties en ml (exactes ou arrondies au plus proche) ou gardées en texte. */
+const UNITS: Unite[] = [
+  { re: /^(ml|millilit(er|re)s?)\b/i, mode: "exact", ml: 1 },
+  { re: /^cl\b/i, mode: "exact", ml: 10 },
+  { re: /^dl\b/i, mode: "exact", ml: 100 },
+  { re: /^(oz|ounces?)\b\.?/i, mode: "proche", ml: 30 },
+  { re: /^shots?\b/i, mode: "proche", ml: 30 },
+  { re: /^(dash(es)?|traits?)\b/i, mode: "texte", singulier: "trait", pluriel: "traits" },
+  { re: /^(bar ?spoons?|barspoons?|cuill[eè]res? de bar)\b/i, mode: "texte", singulier: "cuillère de bar", pluriel: "cuillères de bar" },
+  { re: /^(tsp|teaspoons?)\b\.?/i, mode: "texte", singulier: "cuillère à café", pluriel: "cuillères à café" },
+  { re: /^(tbsp|tblsp|tablespoons?)\b\.?/i, mode: "texte", singulier: "cuillère à soupe", pluriel: "cuillères à soupe" },
 ];
+
+const FRACTIONS_TEXTE: [number, string][] = [[0.125, "⅛"], [0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"]];
+
+/** 1.5 → « 1 ½ », 0.25 → « ¼ », 2 → « 2 ». */
+export function nombreEnTexte(v: number): string {
+  const entier = Math.floor(v + 1e-9);
+  const reste = v - entier;
+  if (reste < 1e-6) return String(entier);
+  const f = FRACTIONS_TEXTE.find(([x]) => Math.abs(x - reste) < 1e-3)?.[1];
+  if (!f) return String(Math.round(v * 100) / 100).replace(".", ",");
+  return entier ? `${entier} ${f}` : f;
+}
 
 /** Unités de comptage : la dose reste en texte (« 10 feuilles de basilic »). */
 export const COUNT_WORDS = /^(pcs?|pieces?|drops?|leaves|leaf|sprigs?|slices?|wedges?|cubes?|chunks?|quarters?|wheels?|twists?|thin|sliced)\b/i;
@@ -47,10 +63,10 @@ export function readNumber(s: string): { value: number; rest: string } | null {
   return null;
 }
 
-/** Arrondi au multiple de 5 supérieur pour les valeurs non entières. */
-export function roundMl(v: number): number {
+/** Arrondi au multiple de 5 ml le plus proche (au moins 5 ml), pour les doses en oz et en shots. */
+export function arrondiProche(v: number): number {
   const r = Math.round(v * 1000) / 1000; // neutralise les erreurs flottantes (3 × 1/3…)
-  return Number.isInteger(r) ? r : Math.ceil(r / 5) * 5;
+  return Math.max(5, Math.round(r / 5) * 5);
 }
 
 /**
@@ -66,8 +82,8 @@ export function parseDose(raw: string): Dose {
 
   const n = readNumber(src);
   if (!n) {
-    // « Dash of… », « A dash » : un trait = 1 ml (règle du cadrage).
-    if (/^(a\s+)?dash\b/i.test(src)) return { kind: "ml", ml: 1, raw: src };
+    // « Dash of… », « A dash » : un trait, laissé en texte.
+    if (/^(a\s+)?dash\b/i.test(src)) return { kind: "texte", raw: src, fr: "1 trait" };
     return { kind: "texte", raw: src };
   }
 
@@ -85,12 +101,9 @@ export function parseDose(raw: string): Dose {
     const um = rest.match(u.re);
     if (!um) continue;
     rest = rest.slice(um[0].length).trim();
-    const exact = n.value * u.ml;
-    const ml = u.round5 ? roundMl(exact) : exact;
-    if (!Number.isInteger(ml)) {
-      return { kind: "a_verifier", raw: src, raison: "fraction de trait ou de cuillère", proposition_ml: Math.ceil(ml) };
-    }
-    return { kind: "ml", ml, raw: src };
+    if (u.mode === "texte") return { kind: "texte", raw: src, fr: `${nombreEnTexte(n.value)} ${n.value >= 2 ? u.pluriel : u.singulier}` };
+    const exact = Math.round(n.value * u.ml * 1000) / 1000;
+    return { kind: "ml", ml: u.mode === "proche" ? arrondiProche(exact) : exact, raw: src };
   }
 
   if (/^(jiggers?|parts?|cups?|pints?|qt|quarts?|gal|gallons?|l|liters?|litres?|fifths?|bottles?|glass|gr|g|kg|lb)\b/i.test(rest)) {

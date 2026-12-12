@@ -3,9 +3,9 @@ import { lignesDepuisSaisie, NOM_PAR_DEFAUT, nouvelId, trouverIngredient } from 
 import { useBar } from "./contexte.tsx";
 import { lien } from "./routes.ts";
 
-type Saisie = { cle: number; texte: string; ml: string };
+type Saisie = { cle: number; texte: string; cl: string };
 let compteur = 0;
-const vide = (): Saisie => ({ cle: ++compteur, texte: "", ml: "" });
+const vide = (): Saisie => ({ cle: ++compteur, texte: "", cl: "" });
 
 /** Formulaire de création ou de modification d'un cocktail perso. Rien n'est obligatoire. */
 export function EditeurCocktail({ id }: { id?: string }) {
@@ -14,7 +14,7 @@ export function EditeurCocktail({ id }: { id?: string }) {
   const [nom, setNom] = useState(existante?.nom ?? "");
   const [lignes, setLignes] = useState<Saisie[]>(() =>
     existante?.lignes.length
-      ? existante.lignes.map((l) => ({ cle: ++compteur, texte: l.ingredient ? ingredient(l.ingredient)?.nom ?? "" : l.nomLibre ?? "", ml: l.ml === null ? "" : String(l.ml) }))
+      ? existante.lignes.map((l) => ({ cle: ++compteur, texte: l.ingredient ? ingredient(l.ingredient)?.nom ?? "" : l.nomLibre ?? "", cl: l.ml === null ? "" : String(Math.round(l.ml * 10) / 100).replace(".", ",") }))
       : [vide(), vide(), vide()],
   );
   const [preparation, setPreparation] = useState(existante?.etapes.join("\n") ?? "");
@@ -26,7 +26,7 @@ export function EditeurCocktail({ id }: { id?: string }) {
     return <section><h1>Cocktail introuvable</h1><p><a href={lien.cocktails}>Retour aux cocktails</a></p></section>;
   }
 
-  const modifier = (cle: number, champ: "texte" | "ml", valeur: string) => setLignes((ls) => ls.map((l) => (l.cle === cle ? { ...l, [champ]: valeur } : l)));
+  const modifier = (cle: number, champ: "texte" | "cl", valeur: string) => setLignes((ls) => ls.map((l) => (l.cle === cle ? { ...l, [champ]: valeur } : l)));
 
   function enregistrer(e: React.FormEvent) {
     e.preventDefault();
@@ -68,8 +68,8 @@ export function EditeurCocktail({ id }: { id?: string }) {
                   <div className="saisie-ligne">
                     <input type="text" list="liste-ingredients" value={l.texte} onChange={(e) => modifier(l.cle, "texte", e.target.value)} placeholder="Ingrédient" aria-label="Ingrédient" />
                     <span className="saisie-dose">
-                      <input type="number" inputMode="decimal" min={0} step="any" value={l.ml} onChange={(e) => modifier(l.cle, "ml", e.target.value)} placeholder="—" aria-label="Dose en ml" />
-                      <span>ml</span>
+                      <input type="text" inputMode="decimal" value={l.cl} onChange={(e) => modifier(l.cle, "cl", e.target.value)} placeholder="—" aria-label="Dose en cl" />
+                      <span>cl</span>
                     </span>
                     <button type="button" className="discret" onClick={() => setLignes((ls) => ls.filter((x) => x.cle !== l.cle))} aria-label="Retirer cet ingrédient">✕</button>
                   </div>
