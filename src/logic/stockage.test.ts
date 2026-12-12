@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ecrireBar, exporterBar, importerBar, lireBar } from "./stockage.ts";
+import { ecrireBar, exporterBar, importerBar, importerRecettes, lireBar } from "./stockage.ts";
 
 const memoire = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
 
@@ -26,7 +26,7 @@ describe("stockage du bar", () => {
 describe("sauvegarde du bar dans un fichier", () => {
   it("relit ce qui a été exporté", () => {
     const f = exporterBar(new Set(["gin", "campari"]), new Date("2026-11-06T10:00:00Z"));
-    expect(JSON.parse(f)).toMatchObject({ app: "bar-a-cocktails", version: 1, bar: ["campari", "gin"] });
+    expect(JSON.parse(f)).toMatchObject({ app: "bar-a-cocktails", version: 2, bar: ["campari", "gin"], recettes: [] });
     expect([...importerBar(f, new Set(["gin", "campari"]))].sort()).toEqual(["campari", "gin"]);
   });
   it("ignore les ingrédients qui n'existent plus", () => {
@@ -44,5 +44,18 @@ describe("groupes renommés", () => {
     s.setItem("app-cocktails:bar:v1", JSON.stringify(["brandy", "gin"]));
     expect([...lireBar(new Set(["cognac", "gin"]), s)].sort()).toEqual(["cognac", "gin"]);
     expect([...importerBar(JSON.stringify({ app: "bar-a-cocktails", version: 1, bar: ["brandy"] }), new Set(["cognac"]))]).toEqual(["cognac"]);
+  });
+});
+
+describe("recettes perso dans la sauvegarde", () => {
+  it("les exporte et les relit", () => {
+    const r = [{ id: "perso-x", nom: "Le Papa", lignes: [{ ingredient: "gin", ml: 50 }], etapes: ["Remuer."] }];
+    const f = exporterBar(new Set(["gin"]), new Date(), r);
+    expect(importerRecettes(f, new Set(["gin"]))).toEqual(r);
+  });
+  it("un fichier de version 1 (sans recettes) reste lisible", () => {
+    const v1 = JSON.stringify({ app: "bar-a-cocktails", version: 1, bar: ["gin"] });
+    expect([...importerBar(v1, new Set(["gin"]))]).toEqual(["gin"]);
+    expect(importerRecettes(v1, new Set(["gin"]))).toEqual([]);
   });
 });

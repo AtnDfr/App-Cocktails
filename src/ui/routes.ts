@@ -6,12 +6,16 @@ export type Route =
   | { ecran: "cocktails" }
   | { ecran: "cocktail"; id: string; surprise: boolean }
   | { ecran: "acheter" }
-  | { ecran: "ideal" };
+  | { ecran: "ideal" }
+  /** Création (sans id) ou modification d'un cocktail perso. */
+  | { ecran: "editer"; id?: string };
 
 export function lireRoute(hash: string): Route {
   const [chemin, requete = ""] = hash.replace(/^#/, "").split("?");
   const [, ecran, id] = chemin.split("/");
   if (ecran === "cocktail" && id) return { ecran: "cocktail", id: decodeURIComponent(id), surprise: requete.split("&").includes("surprise") };
+  if (ecran === "nouveau") return { ecran: "editer" };
+  if (ecran === "modifier" && id) return { ecran: "editer", id: decodeURIComponent(id) };
   if (ecran === "cocktails" || ecran === "acheter" || ecran === "ideal") return { ecran };
   return { ecran: "bar" };
 }
@@ -24,6 +28,8 @@ export const lien = {
   surprise: (id: string) => `#/cocktail/${encodeURIComponent(id)}?surprise`,
   acheter: "#/acheter",
   ideal: "#/ideal",
+  nouveau: "#/nouveau",
+  modifier: (id: string) => `#/modifier/${encodeURIComponent(id)}`,
 };
 
 export function useRoute(): Route {

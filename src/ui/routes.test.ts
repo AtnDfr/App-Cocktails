@@ -7,5 +7,7 @@ describe("routes", () => {
     expect(lireRoute(lien.cocktail("negroni"))).toEqual({ ecran: "cocktail", id: "negroni", surprise: false });
     expect(lireRoute(lien.surprise("negroni"))).toEqual({ ecran: "cocktail", id: "negroni", surprise: true });
     expect(lireRoute("")).toEqual({ ecran: "bar" });
+    expect(lireRoute(lien.nouveau)).toEqual({ ecran: "editer" });
+    expect(lireRoute(lien.modifier("perso-abc"))).toEqual({ ecran: "editer", id: "perso-abc" });
   });
 });

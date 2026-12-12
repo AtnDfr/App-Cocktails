@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, type Groupe } from "../data/types.ts";
 import { classer, gainSiAjoute, plusUtilises } from "../logic/bar.ts";
-import { exporterBar, importerBar } from "../logic/stockage.ts";
+import { exporterBar, importerBar, importerRecettes } from "../logic/stockage.ts";
 import { useBar } from "./contexte.tsx";
 import { lien } from "./routes.ts";
 import { normaliser, pluriel } from "./texte.ts";
@@ -15,7 +15,7 @@ const TITRES: Record<string, string> = {
 };
 
 export function MonBar() {
-  const { donnees, idx, bar, basculer, remplacer, vider } = useBar();
+  const { donnees, idx, bar, basculer, remplacer, vider, recettes, fusionnerRecettes } = useBar();
   const [recherche, setRecherche] = useState("");
   const [seulementMonBar, setSeulementMonBar] = useState(false);
   const [message, setMessage] = useState<{ texte: string; id: number } | null>(null);
@@ -70,7 +70,7 @@ export function MonBar() {
   }
 
   function sauvegarder() {
-    const url = URL.createObjectURL(new Blob([exporterBar(bar)], { type: "application/json" }));
+    const url = URL.createObjectURL(new Blob([exporterBar(bar, new Date(), recettes)], { type: "application/json" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: "mon-bar.json" });
     a.click();
     URL.revokeObjectURL(url);
@@ -79,10 +79,13 @@ export function MonBar() {
   async function restaurer(f: File | undefined) {
     if (!f) return;
     try {
-      const nouveau = importerBar(await f.text(), new Set(idx.groupes.keys()));
+      const texte = await f.text();
+      const nouveau = importerBar(texte, new Set(idx.groupes.keys()));
+      const siennes = importerRecettes(texte, new Set(donnees.ingredients.map((i) => i.id)));
       if (bar.size && !confirm(`Remplacer ton bar actuel (${pluriel(bar.size, "ingrédient")}) par la sauvegarde (${pluriel(nouveau.size, "ingrédient")}) ?`)) return;
       remplacer(nouveau);
-      informer(`Bar restauré : ${pluriel(nouveau.size, "ingrédient")}`);
+      if (siennes.length) fusionnerRecettes(siennes);
+      informer(`Bar restauré : ${pluriel(nouveau.size, "ingrédient")}${siennes.length ? `, ${pluriel(siennes.length, "cocktail perso", "cocktails perso")}` : ""}`);
     } catch (err) {
       alert((err as Error).message);
     } finally {
@@ -156,10 +159,10 @@ export function MonBar() {
       <div className="sauvegarde">
         <h2>Sauvegarde</h2>
         <p className="aide">
-          Ton bar est enregistré dans ce navigateur. Pour le garder en sécurité ou le retrouver sur un autre ordinateur, sauvegarde-le dans un fichier.
+          Ton bar et tes cocktails perso sont enregistrés dans ce navigateur. Pour les garder en sécurité ou les retrouver sur un autre ordinateur, sauvegarde-les dans un fichier.
         </p>
         <div className="barre-outils">
-          <button className="discret" onClick={sauvegarder} disabled={!bar.size}>Sauvegarder mon bar</button>
+          <button className="discret" onClick={sauvegarder} disabled={!bar.size && !recettes.length}>Sauvegarder mon bar</button>
           <button className="discret" onClick={() => fichier.current?.click()}>Restaurer une sauvegarde…</button>
           <input ref={fichier} type="file" accept=".json,application/json" hidden onChange={(e) => restaurer(e.target.files?.[0])} />
         </div>

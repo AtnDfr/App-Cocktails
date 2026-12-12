@@ -16,6 +16,8 @@ export type LigneRecette = {
   /** Dose en texte (« compléter », « 2 feuilles »…), ou null si la dose est en ml. */
   texte: string | null;
   optionnel: boolean;
+  /** Recette perso : ingrédient saisi à la main, absent de la liste (affiché, mais ne compte pas pour le bar). */
+  nomLibre?: string;
 };
 
 export type Cocktail = {
@@ -25,7 +27,8 @@ export type Cocktail = {
   verre: string;
   garniture: string;
   etapes: string[];
-  source: "IBA" | "TheCocktailDB" | "manuel";
+  /** « perso » : cocktail créé par l'utilisateur dans l'appli (enregistré dans son navigateur). */
+  source: "IBA" | "TheCocktailDB" | "manuel" | "perso";
   lignes: LigneRecette[];
 };
 

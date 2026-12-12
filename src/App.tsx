@@ -1,4 +1,5 @@
 import { BarIdeal } from "./ui/BarIdeal.tsx";
+import { EditeurCocktail } from "./ui/EditeurCocktail.tsx";
 import { Cocktails } from "./ui/Cocktails.tsx";
 import { FicheCocktail } from "./ui/FicheCocktail.tsx";
 import { MonBar } from "./ui/MonBar.tsx";
@@ -14,7 +15,7 @@ const ONGLETS = [
 
 export function App() {
   const route = useRoute();
-  const actif = route.ecran === "cocktail" ? "cocktails" : route.ecran;
+  const actif = route.ecran === "cocktail" || route.ecran === "editer" ? "cocktails" : route.ecran;
   return (
     <>
       <nav className="nav">
@@ -29,6 +30,7 @@ export function App() {
         {route.ecran === "cocktail" && <FicheCocktail id={route.id} surprise={route.surprise} />}
         {route.ecran === "acheter" && <QuoiAcheter />}
         {route.ecran === "ideal" && <BarIdeal />}
+        {route.ecran === "editer" && <EditeurCocktail key={route.id ?? "nouveau"} id={route.id} />}
       </main>
       {/* data-donnees : empreinte des données, invisible, vérifiée par src/data/sync.test.ts */}
       <footer className="pied" data-donnees={__EMPREINTE_DONNEES__}>
