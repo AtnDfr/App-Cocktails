@@ -137,7 +137,7 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 ## 8. Étape 1 — FAITE : constitution de la base (2026-11-05)
 
 ### Résultat
-- **238 cocktails** = 102 IBA + 136 TheCocktailDB, dans `data/cocktails.xlsx`, **qui fait foi**.
+- **239 cocktails** = 102 IBA + 136 TheCocktailDB + 1 recette manuelle, dans `data/cocktails.xlsx`, **qui fait foi**.
 - Liste figée dans `data/selection-validee.json` : la proposition « garder » a été validée (239), puis l'Empellón Cocina's Fat-Washed Mezcal a été retiré (voir plus bas).
 
 ### Fichiers, dans l'ordre de la chaîne
@@ -178,6 +178,11 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 - Pull request [atndfr/app-cocktails#1](https://github.com/AtnDfr/App-Cocktails/pull/1) fusionnée dans `main` le 2026-11-06.
 
 ## 10. Modifier les données ensuite
+
+### Recettes manuelles (source « manuel »)
+- Ajoutées **directement dans `data/cocktails.xlsx`** (onglets Cocktails et Lignes de recette), jamais dans `data/raw/` : c'est une raison de plus pour ne jamais relancer `npm run build:xlsx --force`, qui les effacerait.
+- Doses toujours **fournies ou validées par l'utilisateur** (§2.3). La colonne « à vérifier (relecture) » note l'origine.
+- 2026-12-12 : **Limoncello Spritz** (60 ml limoncello, 90 ml prosecco, 30 ml eau gazeuse, au verre, verre à vin) — proportions courantes proposées par Claude, validées par l'utilisateur.
 
 1. Corriger `data/cocktails.xlsx` (jamais `src/data/donnees.json` à la main).
 2. `npm run data`, puis `npm run build:fichier` (qui met aussi à jour `livrable/bar-a-cocktails.html`).

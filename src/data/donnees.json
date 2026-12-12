@@ -10503,6 +10503,39 @@
      "optionnel": false
     }
    ]
+  },
+  {
+   "id": "limoncello-spritz",
+   "nom": "Limoncello Spritz",
+   "technique": "au verre",
+   "verre": "verre à vin",
+   "garniture": "Une tranche de citron, éventuellement une feuille de menthe.",
+   "etapes": [
+    "Remplir un verre à vin de glaçons.",
+    "Verser le limoncello puis le prosecco.",
+    "Compléter avec l'eau gazeuse et remuer délicatement."
+   ],
+   "source": "manuel",
+   "lignes": [
+    {
+     "ingredient": "limoncello",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "prosecco",
+     "ml": 90,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "eau_gazeuse",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
   }
  ]
 }
