@@ -1,4 +1,6 @@
 /** Sauvegarde du bar dans le navigateur (localStorage), sans jamais planter si le stockage est indisponible. */
+import { validerRecettes, type RecettePerso } from "./recettes.ts";
+
 const CLE = "app-cocktails:bar:v1";
 
 /** Groupes renommés depuis la mise en ligne : un bar enregistré avec l'ancien nom est converti. */
@@ -23,9 +25,18 @@ export function ecrireBar(bar: ReadonlySet<string>, stockage: Pick<Storage, "set
   }
 }
 
-/** Contenu du fichier de sauvegarde du bar (« Sauvegarder mon bar »). */
-export function exporterBar(bar: ReadonlySet<string>, date = new Date()): string {
-  return JSON.stringify({ app: "bar-a-cocktails", version: 1, date: date.toISOString(), bar: [...bar].sort() }, null, 2);
+/** Contenu du fichier de sauvegarde (« Sauvegarder mon bar ») : le bar et, depuis la version 2, les recettes perso. */
+export function exporterBar(bar: ReadonlySet<string>, date = new Date(), recettes: readonly RecettePerso[] = []): string {
+  return JSON.stringify({ app: "bar-a-cocktails", version: 2, date: date.toISOString(), bar: [...bar].sort(), recettes }, null, 2);
+}
+
+/** Recettes perso contenues dans un fichier de sauvegarde (aucune pour un fichier de version 1). */
+export function importerRecettes(texte: string, ingredientsConnus: ReadonlySet<string>): RecettePerso[] {
+  try {
+    return validerRecettes((JSON.parse(texte) as { recettes?: unknown })?.recettes, ingredientsConnus);
+  } catch {
+    return [];
+  }
 }
 
 /** Lit un fichier de sauvegarde ; ignore les groupes inconnus. Lève une erreur lisible si le fichier n'est pas valide. */

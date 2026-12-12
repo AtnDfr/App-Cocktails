@@ -96,7 +96,7 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 3. **Fiche cocktail** : ingrédients en ml, étapes, verre, garniture, ingrédients manquants mis en évidence.
 4. **« Quoi acheter ensuite »** : classement des ingrédients qui débloquent le plus de nouveaux cocktails, avec le détail (ex. « + Campari → Negroni, Americano, Boulevardier… »).
 5. **Bonus « Mon bar idéal à N bouteilles »** : calcul glouton (on ajoute à chaque fois l'ingrédient qui débloque le plus de cocktails) qui propose les N ingrédients maximisant le nombre de cocktails faisables. C'est la version automatique de son « livre à 15 ingrédients ».
-6. *Facultatif, plus tard* : ajout de recettes personnelles.
+6. **Ajout de cocktails perso** — FAIT (2026-12-12) : voir §9.
 
 ---
 
@@ -171,6 +171,7 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 - Logique pure : `src/logic/bar.ts` (faisables, à 1 près, quoi acheter, bar idéal glouton, softs hors du compte N) et `src/logic/stockage.ts` (localStorage) ; tests Vitest.
 - Écrans dans `src/ui/` (Mon bar, Cocktails, Fiche, Quoi acheter, Bar idéal) ; navigation par hash (`src/ui/routes.ts`).
 - Le bar stocke des **groupes** (génériques) : on coche « Triple sec », pas « Cointreau ».
+- **Cocktails perso** (demande de l'utilisateur, 2026-12-12) : bouton « + Ajouter mon cocktail » (écran Cocktails) → formulaire `#/nouveau` (`src/ui/EditeurCocktail.tsx`) : nom, ingrédients avec dose en ml, préparation facultative ; **rien d'obligatoire**. Un ingrédient saisi est relié à la liste si son nom correspond (sinon « hors liste » : affiché, sans effet sur le calcul). Source `perso`, libellé « Ma recette » ; modifier / supprimer depuis la fiche (`#/modifier/<id>`). Stockés dans le navigateur (`app-cocktails:recettes:v1`) et inclus dans « Sauvegarder mon bar » (fichier version 2 ; la version 1 reste lisible). Logique dans `src/logic/recettes.ts` (testée). À ne pas confondre avec les recettes **manuelles** (source `manuel`), ajoutées dans le tableur pour tout le monde.
 - **« Quoi acheter » transformé** (choix délégué par l'utilisateur, 2026-11-18) : l'onglet Cocktails montre déjà les achats à 1 ingrédient près ; « Quoi acheter » garde un résumé « Un seul achat » (6 meilleurs + softs à part) et ajoute **« Les bons duos »** : paires d'achats qui, ensemble, débloquent des cocktails qu'aucun des deux ne permet seul (`duos` dans `src/logic/bar.ts`).
 - Livraison :
   - en ligne sur GitHub Pages, https://atndfr.github.io/App-Cocktails/, publié par `.github/workflows/pages.yml` à chaque push sur `main` ;

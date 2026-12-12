@@ -29,6 +29,7 @@ export function Cocktails() {
     <section>
       <header className="entete">
         <h1>Cocktails</h1>
+        <span className="actions-entete">
         <button
           className="surprise"
           disabled={!faisables.length}
@@ -37,6 +38,8 @@ export function Cocktails() {
         >
           🎲 Surprends-moi
         </button>
+        <a className="bouton-lien" href={lien.nouveau}>+ Ajouter mon cocktail</a>
+        </span>
       </header>
       <div className="barre-outils">
         <input type="search" placeholder="Rechercher un cocktail…" value={recherche} onChange={(e) => setRecherche(e.target.value)} />

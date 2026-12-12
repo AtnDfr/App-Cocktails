@@ -3,7 +3,7 @@ import { auHasard, doseAffichee, PORTIONS } from "../logic/portions.ts";
 import { useBar } from "./contexte.tsx";
 import { lien } from "./routes.ts";
 
-const SOURCES: Record<string, string> = { IBA: "Recette officielle IBA", TheCocktailDB: "TheCocktailDB", manuel: "Recette perso" };
+const SOURCES: Record<string, string> = { IBA: "Recette officielle IBA", TheCocktailDB: "TheCocktailDB", manuel: "Recette perso", perso: "Ma recette" };
 
 /** « Cointreau (triple sec) » → { principal: "Cointreau", precision: "triple sec" }. */
 function decouper(nom: string): { principal: string; precision?: string } {
@@ -12,7 +12,7 @@ function decouper(nom: string): { principal: string; precision?: string } {
 }
 
 export function FicheCocktail({ id, surprise = false }: { id: string; surprise?: boolean }) {
-  const { donnees, cocktail, ingredient, idx, bar, basculer, ajouter, nomGroupe, personnes, setPersonnes } = useBar();
+  const { donnees, cocktail, ingredient, idx, bar, basculer, ajouter, nomGroupe, personnes, setPersonnes, supprimerRecette } = useBar();
   const c = cocktail(id);
   if (!c) return <section><h1>Cocktail introuvable</h1><p><a href={lien.cocktails}>Retour aux cocktails</a></p></section>;
   const m = manquants(idx, c, bar);
@@ -26,7 +26,15 @@ export function FicheCocktail({ id, surprise = false }: { id: string; surprise?:
     <article className="fiche">
       <div className="fiche-nav">
         <a className="retour" href={lien.cocktails} onClick={(e) => { if (!surprise && history.length > 1) { e.preventDefault(); history.back(); } }}>← {surprise ? "Cocktails" : "Retour"}</a>
-        {surprise && <button className="discret" onClick={unAutre}>🎲 Un autre</button>}
+        <span className="fiche-actions">
+          {surprise && <button className="discret" onClick={unAutre}>🎲 Un autre</button>}
+          {c.source === "perso" && (
+            <>
+              <a className="bouton-lien" href={lien.modifier(c.id)}>Modifier</a>
+              <button className="discret" onClick={() => { if (confirm(`Supprimer « ${c.nom} » ?`)) { supprimerRecette(c.id); location.hash = lien.cocktails; } }}>Supprimer</button>
+            </>
+          )}
+        </span>
       </div>
 
       <header className="fiche-entete">
@@ -64,6 +72,15 @@ export function FicheCocktail({ id, surprise = false }: { id: string; surprise?:
           {personnes > 1 && <p className="note-portions">Doses pour {personnes} personnes. Si tout ne tient pas dans le shaker ou le verre, prépare en plusieurs fois.</p>}
           <ul className="lignes">
             {c.lignes.map((l, i) => {
+              if (l.nomLibre !== undefined) {
+                return (
+                  <li key={i} className="ligne libre">
+                    <span className="dose">{l.ml !== null ? <>{l.ml * personnes}<small> ml</small></> : ""}</span>
+                    <span className="ingredient"><span className="principal">{l.nomLibre}</span></span>
+                    <span className="etat"><span className="note" title="Ingrédient saisi à la main : il ne compte pas pour ton bar">hors liste</span></span>
+                  </li>
+                );
+              }
               const nom = decouper(ingredient(l.ingredient)?.nom ?? l.ingredient);
               const g = idx.groupeDe.get(l.ingredient)!;
               const basique = idx.groupes.get(g)?.basique;
@@ -98,7 +115,7 @@ export function FicheCocktail({ id, surprise = false }: { id: string; surprise?:
 
         <section className="bloc">
           <h2>Préparation</h2>
-          <ol className="etapes">{c.etapes.map((e, i) => <li key={i}>{e}</li>)}</ol>
+          {c.etapes.length ? <ol className="etapes">{c.etapes.map((e, i) => <li key={i}>{e}</li>)}</ol> : <p className="vide">Pas de préparation indiquée.</p>}
           {c.garniture && (
             <div className="garniture">
               <h3>Garniture</h3>
