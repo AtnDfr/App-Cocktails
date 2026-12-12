@@ -1948,8 +1948,8 @@
     },
     {
      "ingredient": "creme_de_violette",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère de bar",
      "optionnel": false
     }
    ]
@@ -1968,25 +1968,25 @@
    "lignes": [
     {
      "ingredient": "gin",
-     "ml": 55,
+     "ml": 52.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "sirop_de_miel",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     },
     {
      "ingredient": "citron",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "jus_orange",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     }
@@ -2116,8 +2116,8 @@
     },
     {
      "ingredient": "worcestershire",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
@@ -2199,7 +2199,7 @@
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 15,
+     "ml": 12.5,
      "texte": null,
      "optionnel": false
     },
@@ -2225,20 +2225,20 @@
    "lignes": [
     {
      "ingredient": "brandy",
-     "ml": 55,
+     "ml": 52.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "luxardo_maraschino",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "curacao_orange",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère de bar",
      "optionnel": false
     },
     {
@@ -2249,14 +2249,14 @@
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère de bar",
      "optionnel": false
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -2288,8 +2288,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 20,
-     "texte": null,
+     "ml": null,
+     "texte": "4 cuillères à café",
      "optionnel": false
     }
    ]
@@ -2397,8 +2397,8 @@
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -2429,8 +2429,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
@@ -2473,7 +2473,7 @@
     },
     {
      "ingredient": "citron_vert",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -2561,8 +2561,8 @@
     },
     {
      "ingredient": "absinthe",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     }
    ]
@@ -2662,8 +2662,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères de bar",
      "optionnel": false
     }
    ]
@@ -2970,13 +2970,13 @@
     },
     {
      "ingredient": "citron",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -3118,7 +3118,7 @@
     },
     {
      "ingredient": "fernet",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     }
@@ -3189,8 +3189,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": true
     }
    ]
@@ -3296,13 +3296,13 @@
     },
     {
      "ingredient": "luxardo_maraschino",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère de bar",
      "optionnel": false
     },
     {
      "ingredient": "citron_vert",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -3355,8 +3355,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     }
    ]
@@ -3419,7 +3419,7 @@
     },
     {
      "ingredient": "campari",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -3483,25 +3483,25 @@
    "lignes": [
     {
      "ingredient": "gin",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "chartreuse_verte",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "luxardo_maraschino",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "citron_vert",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     }
@@ -3646,7 +3646,7 @@
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     }
@@ -3678,8 +3678,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     }
    ]
@@ -3742,14 +3742,14 @@
     },
     {
      "ingredient": "luxardo_maraschino",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère de bar",
      "optionnel": false
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -3780,7 +3780,7 @@
     },
     {
      "ingredient": "luxardo_maraschino",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
@@ -3845,14 +3845,14 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "eau",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     }
    ]
@@ -3940,8 +3940,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     },
     {
@@ -3978,14 +3978,14 @@
     },
     {
      "ingredient": "absinthe",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
      "ingredient": "grenadine",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     }
    ]
@@ -4036,25 +4036,25 @@
    "lignes": [
     {
      "ingredient": "mezcal",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "chartreuse_jaune",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "aperol",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "citron_vert",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     }
@@ -4112,7 +4112,7 @@
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -4163,7 +4163,7 @@
     },
     {
      "ingredient": "citron_vert",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -4175,8 +4175,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
@@ -4357,19 +4357,19 @@
     },
     {
      "ingredient": "lagavulin",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "citron",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "sirop_de_miel",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -4435,7 +4435,7 @@
     },
     {
      "ingredient": "jus_ananas",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -4568,8 +4568,8 @@
     },
     {
      "ingredient": "sucre_vanille",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères de bar",
      "optionnel": false
     },
     {
@@ -4701,8 +4701,8 @@
     },
     {
      "ingredient": "eau_fleur_oranger",
-     "ml": 3,
-     "texte": null,
+     "ml": null,
+     "texte": "3 traits",
      "optionnel": false
     },
     {
@@ -4740,7 +4740,7 @@
     },
     {
      "ingredient": "vermouth_rouge",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -4752,7 +4752,7 @@
     },
     {
      "ingredient": "absinthe",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     }
@@ -4863,8 +4863,8 @@
     },
     {
      "ingredient": "peychaud",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -4963,8 +4963,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -5040,13 +5040,13 @@
     },
     {
      "ingredient": "cointreau",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "benedictine",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
@@ -5070,8 +5070,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     }
    ]
@@ -5257,8 +5257,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
@@ -5327,13 +5327,13 @@
     },
     {
      "ingredient": "falernum",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
     {
      "ingredient": "allspice_saint_elizabeth",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     },
@@ -5357,8 +5357,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -5395,8 +5395,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -5459,7 +5459,7 @@
     },
     {
      "ingredient": "citron",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -5509,8 +5509,8 @@
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 3,
-     "texte": null,
+     "ml": null,
+     "texte": "3 traits",
      "optionnel": false
     }
    ]
@@ -5536,7 +5536,7 @@
     },
     {
      "ingredient": "citron",
-     "ml": 25,
+     "ml": 22.5,
      "texte": null,
      "optionnel": false
     },
@@ -5586,7 +5586,7 @@
     },
     {
      "ingredient": "lillet_blanc",
-     "ml": 10,
+     "ml": 7.5,
      "texte": null,
      "optionnel": false
     }
@@ -5624,14 +5624,14 @@
     },
     {
      "ingredient": "benedictine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère de bar",
      "optionnel": false
     },
     {
      "ingredient": "peychaud",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -5758,14 +5758,14 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
@@ -6100,20 +6100,20 @@
     },
     {
      "ingredient": "triple_sec",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "citron_vert",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -6200,8 +6200,8 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     }
    ]
@@ -6333,8 +6333,8 @@
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -6449,8 +6449,8 @@
    "lignes": [
     {
      "ingredient": "vermouth_rouge",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     },
     {
@@ -6461,8 +6461,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -6594,8 +6594,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -6632,8 +6632,8 @@
     },
     {
      "ingredient": "citron_vert",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
@@ -6657,8 +6657,8 @@
    "lignes": [
     {
      "ingredient": "orange_bitters",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
@@ -6739,8 +6739,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -6771,14 +6771,14 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
      "ingredient": "marasquin",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     }
    ]
@@ -6809,8 +6809,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -6853,14 +6853,14 @@
     },
     {
      "ingredient": "citron",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
@@ -6942,8 +6942,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 3,
-     "texte": null,
+     "ml": null,
+     "texte": "3 traits",
      "optionnel": false
     }
    ]
@@ -6968,20 +6968,20 @@
     },
     {
      "ingredient": "triple_sec",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "citron_vert",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "marasquin",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     }
    ]
@@ -7006,14 +7006,14 @@
     },
     {
      "ingredient": "cherry_brandy",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "creme",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     }
    ]
@@ -7051,8 +7051,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -7095,8 +7095,8 @@
     },
     {
      "ingredient": "citron",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     }
    ]
@@ -7162,8 +7162,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
@@ -7252,8 +7252,8 @@
     },
     {
      "ingredient": "peach_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     },
     {
@@ -7316,8 +7316,8 @@
     },
     {
      "ingredient": "vermouth_dry",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     }
    ]
@@ -7348,8 +7348,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     }
    ]
@@ -7387,14 +7387,14 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "citron",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "¼ cuillère à café",
      "optionnel": false
     }
    ]
@@ -7451,14 +7451,14 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "¼ cuillère à café",
      "optionnel": false
     }
    ]
@@ -7577,14 +7577,14 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
@@ -7616,8 +7616,8 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -7667,14 +7667,14 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "eau",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     }
    ]
@@ -7744,14 +7744,14 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "sucre",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
@@ -7795,8 +7795,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -7807,8 +7807,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
@@ -7935,8 +7935,8 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
@@ -8031,8 +8031,8 @@
     },
     {
      "ingredient": "citron",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     }
    ]
@@ -8063,8 +8063,8 @@
     },
     {
      "ingredient": "jus_ananas",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     }
    ]
@@ -8095,8 +8095,8 @@
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -8215,8 +8215,8 @@
    "lignes": [
     {
      "ingredient": "kahlua",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     },
     {
@@ -8291,8 +8291,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -8323,8 +8323,8 @@
     },
     {
      "ingredient": "grenadine",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -8421,14 +8421,14 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "porto",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
@@ -8662,8 +8662,8 @@
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -8695,8 +8695,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 4,
-     "texte": null,
+     "ml": null,
+     "texte": "4 traits",
      "optionnel": false
     },
     {
@@ -8799,8 +8799,8 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     }
    ]
@@ -9073,14 +9073,14 @@
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     }
    ]
@@ -9100,8 +9100,8 @@
    "lignes": [
     {
      "ingredient": "angostura",
-     "ml": 3,
-     "texte": null,
+     "ml": null,
+     "texte": "3 traits",
      "optionnel": false
     },
     {
@@ -9189,8 +9189,8 @@
    "lignes": [
     {
      "ingredient": "grenadine",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
@@ -9233,8 +9233,8 @@
     },
     {
      "ingredient": "sirop_framboise",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     }
    ]
@@ -9361,8 +9361,8 @@
     },
     {
      "ingredient": "benedictine",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "1 ½ cuillère à café",
      "optionnel": false
     }
    ]
@@ -9498,8 +9498,8 @@
    "lignes": [
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -9581,26 +9581,26 @@
     },
     {
      "ingredient": "rhum_151",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
      "ingredient": "angostura",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
      "ingredient": "eau",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     }
    ]
@@ -9657,8 +9657,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
@@ -9689,14 +9689,14 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     },
     {
      "ingredient": "eau",
-     "ml": 10,
-     "texte": null,
+     "ml": null,
+     "texte": "2 cuillères à café",
      "optionnel": false
     }
    ]
@@ -9728,8 +9728,8 @@
     },
     {
      "ingredient": "sel",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "¼ cuillère à café",
      "optionnel": false
     }
    ]
@@ -9792,8 +9792,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "½ cuillère à café",
      "optionnel": false
     },
     {
@@ -9877,8 +9877,8 @@
     },
     {
      "ingredient": "citron",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
@@ -9927,8 +9927,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {
@@ -9999,14 +9999,14 @@
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
      "ingredient": "citron",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
@@ -10069,14 +10069,14 @@
     },
     {
      "ingredient": "jus_orange",
-     "ml": 15,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à soupe",
      "optionnel": false
     },
     {
      "ingredient": "orange_bitters",
-     "ml": 2,
-     "texte": null,
+     "ml": null,
+     "texte": "2 traits",
      "optionnel": false
     }
    ]
@@ -10121,8 +10121,8 @@
     },
     {
      "ingredient": "sirop_de_sucre",
-     "ml": 1,
-     "texte": null,
+     "ml": null,
+     "texte": "1 trait",
      "optionnel": false
     },
     {
@@ -10197,8 +10197,8 @@
     },
     {
      "ingredient": "sucre",
-     "ml": 5,
-     "texte": null,
+     "ml": null,
+     "texte": "1 cuillère à café",
      "optionnel": false
     },
     {

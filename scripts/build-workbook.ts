@@ -106,7 +106,7 @@ for (const r of recipes) for (const l of r.lignes) {
   let quantite: string | number = "", unite = "texte", statut = "ok";
   if (l.dose.kind === "ml") { quantite = l.dose.ml; unite = "ml"; }
   else if (l.dose.kind === "texte") {
-    const fr = dosesTexte[l.dose.raw];
+    const fr = l.dose.fr ?? dosesTexte[l.dose.raw];
     if (fr === undefined) { manques.push(`dose texte sans traduction : « ${l.dose.raw} » (${r.nom})`); quantite = l.dose.raw; statut = "à traduire"; }
     else quantite = fr;
   } else { quantite = l.dose.raw; statut = `À VÉRIFIER : ${l.dose.raison}`; }

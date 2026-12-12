@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { auHasard, doseAffichee } from "./portions.ts";
+import { auHasard, doseAffichee, enCl } from "./portions.ts";
 
 describe("doseAffichee", () => {
-  it("multiplie les doses en ml", () => {
-    expect(doseAffichee({ ml: 30, texte: null }, 1)).toBe("30 ml");
-    expect(doseAffichee({ ml: 25, texte: null }, 4)).toBe("100 ml");
+  it("affiche en cl et multiplie", () => {
+    expect(doseAffichee({ ml: 30, texte: null }, 1)).toBe("3 cl");
+    expect(doseAffichee({ ml: 22.5, texte: null }, 1)).toBe("2,25 cl");
+    expect(doseAffichee({ ml: 25, texte: null }, 4)).toBe("10 cl");
+  });
+  it("enCl : virgule française, sans zéros inutiles", () => {
+    expect(enCl(45)).toBe("4,5");
+    expect(enCl(60)).toBe("6");
+    expect(enCl(7.5)).toBe("0,75");
   });
   it("ajoute « × n » aux doses texte chiffrées", () => {
     expect(doseAffichee({ ml: null, texte: "6 branches" }, 2)).toBe("6 branches × 2");

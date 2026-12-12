@@ -19,15 +19,12 @@ Application de cocktails, cadeau d'anniversaire pour le père de l'utilisateur.
 ### 2.1 Langue et unités
 - Tout est en français : ingrédients, étapes, garnitures, verres, interface.
 - Les noms des cocktails gardent leur nom d'origine (Negroni, Old Fashioned, Mojito…).
-- Toutes les doses en millilitres, jamais en oz.
-- Règles de conversion fixes :
-  - 1 oz = 30 ml (arrondi bar standard)
-  - 1 cl = 10 ml
-  - 1 trait (dash) ≈ 1 ml
-  - 1 cuillère de bar = 5 ml
-- **Arrondi** : après conversion, toute valeur non entière est arrondie **au multiple de 5 ml supérieur** (ex. ¾ oz = 22,5 ml → 25 ml). Les traits (1 ml) et cuillères de bar (5 ml) ne sont pas arrondis.
-- Compléments validés : **1 shot = 30 ml**, **1 cuillère à café = 5 ml**, **1 cuillère à soupe = 15 ml**, avec le même arrondi au multiple de 5 supérieur pour les fractions (½ c. à café → 5 ml).
-- L'arrondi au multiple de 5 supérieur s'applique **aussi aux doses IBA déjà en ml** (22,5 → 25 ; 7,5 → 10 ; 52,5 → 55).
+- **Affichage en centilitres** (décision de l'utilisateur, 2026-12-12) : l'appli affiche toutes les doses en **cl** (« 4,5 cl »), jamais en oz. Les quantités restent **stockées en ml** dans le tableur et `donnees.json` ; le formulaire des cocktails perso se remplit en cl.
+- Règles de conversion, **révisées le 2026-12-12** à la demande de l'utilisateur (des doses semblaient fausses : les petites doses étaient gonflées par l'ancien arrondi au supérieur) :
+  - dose déjà en **ml ou cl** dans la source (presque toutes les IBA) → **valeur exacte, sans arrondi** (22,5 ml reste 22,5 ml = 2,25 cl) ; 1 cl = 10 ml ;
+  - dose en **oz ou shot** (1 oz = 1 shot = 30 ml) → arrondie au **multiple de 5 ml le plus proche** (à mi-chemin, vers le haut : ¾ oz → 25 ml) ;
+  - **traits (dash), « splash », cuillères à café, à soupe et de bar** → **laissés dans leur unité**, en texte (« ¼ cuillère à café », « 2 traits », « 1 cuillère de bar ») : plus de conversion en ml (l'ancienne règle 1 trait ≈ 1 ml, 1 cuillère = 5 ml, et l'arrondi au supérieur donnaient par ex. 5 ml de sel dans le Salty Dog au lieu de ¼ cuillère à café).
+  - Migration appliquée au tableur par `scripts/migrations/2026-12-doses.ts` (150 lignes : 113 passées en texte, 37 doses IBA rendues exactes ; aucune dose en oz modifiée).
 - Les recettes exprimées en **« parts »** (proportions) sont **exclues** : les convertir obligerait à inventer un volume. Un classique concerné (ex. Kir Royale) pourra être ajouté à la main avec une recette fournie par l'utilisateur.
 - Les doses non chiffrables restent en texte : « compléter avec… », « quelques feuilles », « un zeste », etc.
 
@@ -143,7 +140,7 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 ### Fichiers, dans l'ordre de la chaîne
 - `data/raw/iba.json` (102) et `data/raw/thecocktaildb.json` (441) : imports bruts **figés**, faits une seule fois. `npm run fetch:iba` / `fetch:cocktaildb` refusent d'écraser sans `--force`.
 - `npm run select` → `data/work/` : classeur et rapport de sélection, proposition de tri (`proposition-selection.json`). Historique de l'étape 1b, plus utilisé ensuite.
-- `scripts/lib/dose.ts` : conversion des doses (testée). Toute dose non reconnue → « à vérifier ».
+- `scripts/lib/dose.ts` : conversion des doses selon les règles du §2.1 (testée). Toute dose non reconnue → « à vérifier ».
 - `data/corrections.json` : corrections des sources (coquilles, unités manquantes, méthode du Dry Martini non importée), chacune avec son motif.
 - `data/harmonisation.json` : groupes de substitution, ingrédients marque / variante, rattachement de chaque libellé brut. `npm run check` vérifie qu'aucun libellé n'est orphelin.
 - `data/traductions/*.json` : traductions IA (étapes, verre, technique, garniture ; doses texte dans `doses-texte.json`). Points relevés : `data/remarques-relecture.json`.

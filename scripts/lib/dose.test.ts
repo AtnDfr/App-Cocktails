@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDose, readNumber, roundMl, splitIbaLine } from "./dose.ts";
+import { arrondiProche, nombreEnTexte, parseDose, readNumber, splitIbaLine } from "./dose.ts";
 
 describe("readNumber", () => {
   it("lit entiers, décimaux, fractions", () => {
@@ -13,55 +13,53 @@ describe("readNumber", () => {
   });
 });
 
-describe("roundMl", () => {
-  it("garde les entiers", () => {
-    expect(roundMl(30)).toBe(30);
-    expect(roundMl(20)).toBe(20);
-    expect(roundMl(3 * (1 / 3) * 30)).toBe(30);
+describe("arrondiProche", () => {
+  it("arrondit au multiple de 5 ml le plus proche", () => {
+    expect(arrondiProche(30)).toBe(30);
+    expect(arrondiProche(22.5)).toBe(25);
+    expect(arrondiProche(52)).toBe(50);
+    expect(arrondiProche(3 * (1 / 3) * 30)).toBe(30);
   });
-  it("arrondit les non-entiers au multiple de 5 supérieur", () => {
-    expect(roundMl(22.5)).toBe(25);
-    expect(roundMl(7.5)).toBe(10);
-    expect(roundMl(52.5)).toBe(55);
-    expect(roundMl(12.5)).toBe(15);
-    expect(roundMl(3.75)).toBe(5);
+  it("jamais moins de 5 ml", () => {
+    expect(arrondiProche(1.25)).toBe(5);
+  });
+});
+
+describe("nombreEnTexte", () => {
+  it("écrit entiers et fractions", () => {
+    expect(nombreEnTexte(2)).toBe("2");
+    expect(nombreEnTexte(0.5)).toBe("½");
+    expect(nombreEnTexte(1.5)).toBe("1 ½");
+    expect(nombreEnTexte(0.25)).toBe("¼");
   });
 });
 
 describe("parseDose", () => {
-  it("oz → ml (1 oz = 30 ml)", () => {
+  it("oz et shots → ml, arrondis au multiple de 5 le plus proche", () => {
     expect(parseDose("2 oz")).toMatchObject({ kind: "ml", ml: 60 });
     expect(parseDose("1 1/2 oz")).toMatchObject({ kind: "ml", ml: 45 });
-    expect(parseDose("3/4 oz")).toMatchObject({ kind: "ml", ml: 25 }); // 22,5 → 25
+    expect(parseDose("3/4 oz")).toMatchObject({ kind: "ml", ml: 25 }); // 22,5 : à mi-chemin → 25
     expect(parseDose("1/3 oz")).toMatchObject({ kind: "ml", ml: 10 });
+    expect(parseDose("1/8 Shot")).toMatchObject({ kind: "ml", ml: 5 });
+    expect(parseDose("1 shot")).toMatchObject({ kind: "ml", ml: 30 });
   });
-  it("cl et ml", () => {
+  it("ml et cl : valeur exacte, sans arrondi", () => {
     expect(parseDose("4 cl")).toMatchObject({ kind: "ml", ml: 40 });
     expect(parseDose("2.5 cl")).toMatchObject({ kind: "ml", ml: 25 });
-    expect(parseDose("22.5 ml")).toMatchObject({ kind: "ml", ml: 25 });
+    expect(parseDose("22.5 ml")).toMatchObject({ kind: "ml", ml: 22.5 });
+    expect(parseDose("7.5 ml")).toMatchObject({ kind: "ml", ml: 7.5 });
     expect(parseDose("60ml")).toMatchObject({ kind: "ml", ml: 60 });
   });
-  it("traits et cuillères de bar, sans arrondi à 5", () => {
-    expect(parseDose("2 dashes")).toMatchObject({ kind: "ml", ml: 2 });
-    expect(parseDose("1 dash")).toMatchObject({ kind: "ml", ml: 1 });
-    expect(parseDose("Dash")).toMatchObject({ kind: "ml", ml: 1 });
-    expect(parseDose("1 Bar Spoon")).toMatchObject({ kind: "ml", ml: 5 });
-    expect(parseDose("2 Bar Spoons")).toMatchObject({ kind: "ml", ml: 10 });
-  });
-  it("fractions de cuillère de bar : à vérifier, jamais devinées", () => {
-    expect(parseDose("1/4 Bar Spoon")).toMatchObject({ kind: "a_verifier" });
-    expect(parseDose("1/2 Bar Spoon")).toMatchObject({ kind: "a_verifier" });
-  });
-  it("cuillères à café / soupe : 5 / 15 ml, fractions arrondies au multiple de 5 supérieur", () => {
-    expect(parseDose("2 tsp")).toMatchObject({ kind: "ml", ml: 10 });
-    expect(parseDose("1/2 tsp")).toMatchObject({ kind: "ml", ml: 5 });
-    expect(parseDose("1 1/2 tsp")).toMatchObject({ kind: "ml", ml: 10 });
-    expect(parseDose("1 Tablespoon")).toMatchObject({ kind: "ml", ml: 15 });
-  });
-  it("shot = 30 ml", () => {
-    expect(parseDose("1 shot")).toMatchObject({ kind: "ml", ml: 30 });
-    expect(parseDose("1 1/2 shot")).toMatchObject({ kind: "ml", ml: 45 });
-    expect(parseDose("1/3 shot")).toMatchObject({ kind: "ml", ml: 10 });
+  it("traits et cuillères : gardés dans leur unité, en français", () => {
+    expect(parseDose("2 dashes")).toMatchObject({ kind: "texte", fr: "2 traits" });
+    expect(parseDose("1 dash")).toMatchObject({ kind: "texte", fr: "1 trait" });
+    expect(parseDose("Dash")).toMatchObject({ kind: "texte", fr: "1 trait" });
+    expect(parseDose("1 Bar Spoon")).toMatchObject({ kind: "texte", fr: "1 cuillère de bar" });
+    expect(parseDose("2 Bar Spoons")).toMatchObject({ kind: "texte", fr: "2 cuillères de bar" });
+    expect(parseDose("1/4 tsp")).toMatchObject({ kind: "texte", fr: "¼ cuillère à café" });
+    expect(parseDose("1 1/2 tsp")).toMatchObject({ kind: "texte", fr: "1 ½ cuillère à café" });
+    expect(parseDose("2 tsp")).toMatchObject({ kind: "texte", fr: "2 cuillères à café" });
+    expect(parseDose("1 Tablespoon")).toMatchObject({ kind: "texte", fr: "1 cuillère à soupe" });
   });
   it("unités non convertibles et plages : à vérifier", () => {
     expect(parseDose("2 parts")).toMatchObject({ kind: "a_verifier" });

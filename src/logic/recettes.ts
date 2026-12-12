@@ -28,13 +28,16 @@ export function trouverIngredient(texte: string, ingredients: readonly Ingredien
   return tries.find((i) => normaliser(i.nom) === t) ?? tries.find((i) => normaliser(sansPrecision(i.nom)) === t);
 }
 
-/** Lignes de recette à partir de la saisie du formulaire (lignes entièrement vides ignorées). */
-export function lignesDepuisSaisie(saisie: { texte: string; ml: string }[], ingredients: readonly Ingredient[]): LignePerso[] {
+/**
+ * Lignes de recette à partir de la saisie du formulaire (lignes entièrement vides ignorées).
+ * La dose est saisie en cl et stockée en ml, comme le reste des données.
+ */
+export function lignesDepuisSaisie(saisie: { texte: string; cl: string }[], ingredients: readonly Ingredient[]): LignePerso[] {
   const res: LignePerso[] = [];
-  for (const { texte, ml } of saisie) {
+  for (const { texte, cl } of saisie) {
     const t = texte.trim();
-    const n = ml.trim() === "" ? null : Number(ml.replace(",", "."));
-    const dose = n !== null && Number.isFinite(n) && n > 0 ? Math.round(n * 10) / 10 : null;
+    const n = cl.trim() === "" ? null : Number(cl.replace(",", "."));
+    const dose = n !== null && Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 10 : null;
     if (!t && dose === null) continue;
     const ing = trouverIngredient(t, ingredients);
     res.push(ing ? { ingredient: ing.id, ml: dose } : { nomLibre: t || "Ingrédient", ml: dose });
