@@ -7,8 +7,8 @@
    "basique": false
   },
   {
-   "id": "brandy",
-   "nom": "Brandy",
+   "id": "cognac",
+   "nom": "Cognac",
    "categorie": "alcool de base",
    "basique": false
   },
@@ -767,6 +767,54 @@
    "nom": "Sauce Worcestershire",
    "categorie": "placard",
    "basique": false
+  },
+  {
+   "id": "genepi",
+   "nom": "Génépi",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "limoncello",
+   "nom": "Limoncello",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "amande",
+   "nom": "Amandes",
+   "categorie": "frais",
+   "basique": false
+  },
+  {
+   "id": "noix",
+   "nom": "Noix",
+   "categorie": "frais",
+   "basique": false
+  },
+  {
+   "id": "pomme",
+   "nom": "Pomme",
+   "categorie": "frais",
+   "basique": false
+  },
+  {
+   "id": "banane",
+   "nom": "Banane",
+   "categorie": "frais",
+   "basique": false
+  },
+  {
+   "id": "celeri",
+   "nom": "Céleri",
+   "categorie": "frais",
+   "basique": false
+  },
+  {
+   "id": "cannelle",
+   "nom": "Cannelle",
+   "categorie": "placard",
+   "basique": false
   }
  ],
  "ingredients": [
@@ -777,13 +825,13 @@
   },
   {
    "id": "brandy",
-   "nom": "Brandy",
-   "groupe": "brandy"
+   "nom": "Brandy (cognac)",
+   "groupe": "cognac"
   },
   {
    "id": "cognac",
-   "nom": "Cognac (brandy)",
-   "groupe": "brandy"
+   "nom": "Cognac",
+   "groupe": "cognac"
   },
   {
    "id": "cachaca",
@@ -1724,6 +1772,51 @@
    "id": "worcestershire",
    "nom": "Sauce Worcestershire",
    "groupe": "worcestershire"
+  },
+  {
+   "id": "armagnac",
+   "nom": "Armagnac (cognac)",
+   "groupe": "cognac"
+  },
+  {
+   "id": "genepi",
+   "nom": "Génépi",
+   "groupe": "genepi"
+  },
+  {
+   "id": "limoncello",
+   "nom": "Limoncello",
+   "groupe": "limoncello"
+  },
+  {
+   "id": "amande",
+   "nom": "Amandes",
+   "groupe": "amande"
+  },
+  {
+   "id": "noix",
+   "nom": "Noix",
+   "groupe": "noix"
+  },
+  {
+   "id": "pomme",
+   "nom": "Pomme",
+   "groupe": "pomme"
+  },
+  {
+   "id": "banane",
+   "nom": "Banane",
+   "groupe": "banane"
+  },
+  {
+   "id": "celeri",
+   "nom": "Céleri",
+   "groupe": "celeri"
+  },
+  {
+   "id": "cannelle",
+   "nom": "Cannelle",
+   "groupe": "cannelle"
   }
  ],
  "cocktails": [

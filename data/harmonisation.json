@@ -108,8 +108,8 @@
       "nom": "Whiskey irlandais",
       "categorie": "alcool de base"
     },
-    "brandy": {
-      "nom": "Brandy",
+    "cognac": {
+      "nom": "Cognac",
       "categorie": "alcool de base"
     },
     "calvados": {
@@ -519,6 +519,38 @@
     "soda_pamplemousse": {
       "nom": "Soda au pamplemousse rose",
       "categorie": "soft"
+    },
+    "genepi": {
+      "nom": "Génépi",
+      "categorie": "liqueur"
+    },
+    "limoncello": {
+      "nom": "Limoncello",
+      "categorie": "liqueur"
+    },
+    "amande": {
+      "nom": "Amandes",
+      "categorie": "frais"
+    },
+    "noix": {
+      "nom": "Noix",
+      "categorie": "frais"
+    },
+    "pomme": {
+      "nom": "Pomme",
+      "categorie": "frais"
+    },
+    "banane": {
+      "nom": "Banane",
+      "categorie": "frais"
+    },
+    "celeri": {
+      "nom": "Céleri",
+      "categorie": "frais"
+    },
+    "cannelle": {
+      "nom": "Cannelle",
+      "categorie": "placard"
     }
   },
   "ingredients": {
@@ -621,10 +653,6 @@
     "scotch_blended": {
       "nom": "Blended scotch (scotch whisky)",
       "groupe": "scotch"
-    },
-    "cognac": {
-      "nom": "Cognac (brandy)",
-      "groupe": "brandy"
     },
     "applejack": {
       "nom": "Applejack (calvados)",
@@ -773,6 +801,14 @@
     "sprite": {
       "nom": "Sprite (limonade)",
       "groupe": "limonade"
+    },
+    "brandy": {
+      "nom": "Brandy (cognac)",
+      "groupe": "cognac"
+    },
+    "armagnac": {
+      "nom": "Armagnac (cognac)",
+      "groupe": "cognac"
     }
   },
   "libelles": {
