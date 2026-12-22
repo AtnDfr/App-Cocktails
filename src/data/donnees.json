@@ -2,7 +2,7 @@
  "groupes": [
   {
    "id": "biere",
-   "nom": "Bière blonde",
+   "nom": "Bière",
    "categorie": "alcool de base",
    "basique": false
   },
@@ -815,12 +815,66 @@
    "nom": "Cannelle",
    "categorie": "placard",
    "basique": false
+  },
+  {
+   "id": "averna",
+   "nom": "Averna",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "jus_pomme",
+   "nom": "Jus de pomme",
+   "categorie": "soft",
+   "basique": false
+  },
+  {
+   "id": "becherovka",
+   "nom": "Becherovka",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "sirop_erable",
+   "nom": "Sirop d'érable",
+   "categorie": "placard",
+   "basique": false
+  },
+  {
+   "id": "rhum_coco",
+   "nom": "Rhum coco (type Malibu)",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "lait_de_coco",
+   "nom": "Lait de coco",
+   "categorie": "placard",
+   "basique": false
+  },
+  {
+   "id": "vermouth_blanc",
+   "nom": "Vermouth blanc",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "liqueur_gingembre",
+   "nom": "Liqueur de gingembre",
+   "categorie": "liqueur",
+   "basique": false
+  },
+  {
+   "id": "cordial_citron",
+   "nom": "Cordial de citron",
+   "categorie": "placard",
+   "basique": false
   }
  ],
  "ingredients": [
   {
    "id": "biere",
-   "nom": "Bière blonde",
+   "nom": "Bière",
    "groupe": "biere"
   },
   {
@@ -1817,6 +1871,86 @@
    "id": "cannelle",
    "nom": "Cannelle",
    "groupe": "cannelle"
+  },
+  {
+   "id": "averna",
+   "nom": "Averna",
+   "groupe": "averna"
+  },
+  {
+   "id": "jus_pomme",
+   "nom": "Jus de pomme",
+   "groupe": "jus_pomme"
+  },
+  {
+   "id": "becherovka",
+   "nom": "Becherovka",
+   "groupe": "becherovka"
+  },
+  {
+   "id": "sirop_erable",
+   "nom": "Sirop d'érable",
+   "groupe": "sirop_erable"
+  },
+  {
+   "id": "rhum_coco",
+   "nom": "Rhum coco (type Malibu)",
+   "groupe": "rhum_coco"
+  },
+  {
+   "id": "lait_de_coco",
+   "nom": "Lait de coco",
+   "groupe": "lait_de_coco"
+  },
+  {
+   "id": "vermouth_blanc",
+   "nom": "Vermouth blanc",
+   "groupe": "vermouth_blanc"
+  },
+  {
+   "id": "liqueur_gingembre",
+   "nom": "Liqueur de gingembre",
+   "groupe": "liqueur_gingembre"
+  },
+  {
+   "id": "cordial_citron",
+   "nom": "Cordial de citron",
+   "groupe": "cordial_citron"
+  },
+  {
+   "id": "soda_citron",
+   "nom": "Soda au citron (limonade)",
+   "groupe": "limonade"
+  },
+  {
+   "id": "biere_blanche",
+   "nom": "Bière blanche (bière)",
+   "groupe": "biere"
+  },
+  {
+   "id": "cafe_froid",
+   "nom": "Café froid (café)",
+   "groupe": "cafe"
+  },
+  {
+   "id": "bulleit",
+   "nom": "Bulleit (whiskey américain)",
+   "groupe": "whiskey_americain"
+  },
+  {
+   "id": "rhum_navy",
+   "nom": "Rhum navy (rhum ambré)",
+   "groupe": "rhum_ambre"
+  },
+  {
+   "id": "martini_bianco",
+   "nom": "Martini Bianco (vermouth blanc)",
+   "groupe": "vermouth_blanc"
+  },
+  {
+   "id": "ketel_one",
+   "nom": "Ketel One (vodka)",
+   "groupe": "vodka"
   }
  ],
  "cocktails": [
@@ -10532,6 +10666,1606 @@
     {
      "ingredient": "eau_gazeuse",
      "ml": 30,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "across-the-pacific",
+   "nom": "Across the Pacific",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "Une rondelle de citron vert et de la noix de muscade râpée.",
+   "etapes": [
+    "Verser tous les ingrédients dans un shaker avec un seul glaçon.",
+    "Frapper jusqu'à ce que le glaçon fonde et que le mélange mousse.",
+    "Verser dans un verre old fashioned rempli de glace pilée."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_ambre",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "rhum_jamaicain",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "averna",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 22.5,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "orgeat",
+     "ml": 22.5,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "apple-jack",
+   "nom": "Apple Jack",
+   "technique": "au verre",
+   "verre": "verre highball",
+   "garniture": "Une tranche de pomme.",
+   "etapes": [
+    "Remplir un verre highball aux trois quarts de glaçons.",
+    "Verser le Jack Daniel's sur la glace.",
+    "Compléter avec le jus de pomme."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "jack_daniels",
+     "ml": 50,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_pomme",
+     "ml": null,
+     "texte": "compléter",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "april-rain-cocktail",
+   "nom": "April Rain Cocktail",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "Un zeste de citron vert.",
+   "etapes": [
+    "Verser la vodka, le jus de citron vert et le vermouth dry dans un shaker rempli de glaçons.",
+    "Bien frapper.",
+    "Filtrer dans un verre à cocktail rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_dry",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "astronaut",
+   "nom": "Astronaut",
+   "technique": "au verre",
+   "verre": "verre highball",
+   "garniture": "Facultatif : un bonbon gélifié jaune.",
+   "etapes": [
+    "Remplir le verre de glace pilée.",
+    "Verser le gin, le soda au citron et le jus de citron.",
+    "Verser délicatement la grenadine."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 40,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "soda_citron",
+     "ml": 100,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": null,
+     "texte": "1 cuillère à café",
+     "optionnel": false
+    },
+    {
+     "ingredient": "grenadine",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "bay-breeze",
+   "nom": "Bay Breeze",
+   "technique": "au verre",
+   "verre": "verre highball",
+   "garniture": "Si on le souhaite, de l'ananas et des quartiers de citron vert.",
+   "etapes": [
+    "Réunir le jus de cranberry, le jus d'ananas et la vodka dans un verre highball rempli de glace.",
+    "Remuer."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "cranberry",
+     "ml": 120,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_ananas",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vodka",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "bentley",
+   "nom": "Bentley",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "Un zeste d'orange.",
+   "etapes": [
+    "Verser les ingrédients dans un shaker, ajouter de la glace et frapper.",
+    "Filtrer dans un verre old fashioned."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "applejack",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "dubonnet",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "peychaud",
+     "ml": null,
+     "texte": "2 traits",
+     "optionnel": true
+    }
+   ]
+  },
+  {
+   "id": "beton",
+   "nom": "Beton",
+   "technique": "au verre",
+   "verre": "verre highball",
+   "garniture": "Un quartier de citron.",
+   "etapes": [
+    "Mettre de la glace dans un verre highball.",
+    "Ajouter la Becherovka et le tonic."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "becherovka",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "tonic",
+     "ml": 120,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "bitter-but-good-eh",
+   "nom": "Bitter but Good eh!",
+   "technique": "mélangé",
+   "verre": "verre old fashioned",
+   "garniture": "Un zeste d'orange.",
+   "etapes": [
+    "Réunir le gin et le Campari dans un verre à mélange avec de la glace.",
+    "Remuer jusqu'à ce que ce soit bien froid, puis filtrer dans un verre old fashioned à moitié rempli de glace.",
+    "Compléter le verre avec la bière blanche."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "campari",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "biere_blanche",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "black-martini",
+   "nom": "Black Martini",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "Un zeste de citron.",
+   "etapes": [
+    "Réunir les ingrédients dans un shaker et frapper avec de la glace jusqu'à ce que ce soit bien froid.",
+    "Filtrer dans un verre à cocktail."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sambuca_noire",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "blue-lagoon",
+   "nom": "Blue Lagoon",
+   "technique": "shaker",
+   "verre": "verre à martini",
+   "garniture": "",
+   "etapes": [
+    "Presser le jus d'un demi-citron et le verser dans le shaker avec les autres ingrédients et des glaçons.",
+    "Frapper et filtrer dans le verre.",
+    "Pour une version plus fraîche et plus légère, remplir d'abord le verre de glace pilée."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "curacao_bleu",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "blue-monday",
+   "nom": "Blue Monday",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "Un zeste d'orange flambé.",
+   "etapes": [
+    "Réunir les ingrédients dans un shaker et frapper avec de la glace jusqu'à ce que ce soit bien froid.",
+    "Filtrer finement dans un verre à cocktail."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "cointreau",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "curacao_bleu",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "blue-oasis",
+   "nom": "Blue Oasis",
+   "technique": "shaker",
+   "verre": "verre à martini",
+   "garniture": "Un quartier ou une tranche de citron.",
+   "etapes": [
+    "Remplir un shaker à moitié de glace pilée.",
+    "Ajouter le gin, le curaçao bleu et l'eau gazeuse, et frapper jusqu'à ce que le shaker givre.",
+    "Filtrer dans un verre à martini rafraîchi.",
+    "Note : on peut givrer le bord du verre de sel."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "curacao_bleu",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "eau_gazeuse",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "bobby-burns",
+   "nom": "Bobby Burns",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "Un zeste de citron.",
+   "etapes": [
+    "Réunir les ingrédients dans un shaker et frapper avec de la glace jusqu'à ce que ce soit bien froid.",
+    "Filtrer finement dans un verre à cocktail."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "scotch",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_rouge",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "benedictine",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "brass-monkey",
+   "nom": "Brass Monkey",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "",
+   "etapes": [
+    "Frapper avec de la glace.",
+    "Filtrer dans un verre highball avec de la glace."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "rhum_ambre",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_orange",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "bruce-wayne-cocktail",
+   "nom": "Bruce Wayne Cocktail",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "",
+   "etapes": [
+    "Préparer le café froid (cold brew).",
+    "Verser le café, le bourbon et le sirop d'érable dans un shaker avec de la glace.",
+    "Frapper jusqu'à ce que ce soit froid et mousseux, puis filtrer dans le verre avec de la glace."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "cafe_froid",
+     "ml": 135,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "bourbon",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_erable",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "bullfisher",
+   "nom": "Bullfisher",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "Des tranches de pomme.",
+   "etapes": [
+    "Frapper le jus de pomme et le rhum coco avec de la glace.",
+    "Filtrer dans un verre highball rempli de glace et compléter avec le ginger ale.",
+    "Remuer délicatement."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_coco",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_pomme",
+     "ml": 120,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "ginger_ale",
+     "ml": null,
+     "texte": "compléter",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "cinnamon-maple-whiskey-sour",
+   "nom": "Cinnamon Maple Whiskey Sour",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "",
+   "etapes": [
+    "Remplir un shaker aux deux tiers de glace.",
+    "Verser le bourbon, le jus de citron, le sirop d'érable et la pincée de cannelle.",
+    "Bien frapper.",
+    "Remplir le verre de glace fraîche et y filtrer le cocktail."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "bulleit",
+     "ml": null,
+     "texte": "3 cuillères à soupe",
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": null,
+     "texte": "2 cuillères à soupe",
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_erable",
+     "ml": null,
+     "texte": "2 à 4 cuillères à café",
+     "optionnel": false
+    },
+    {
+     "ingredient": "cannelle",
+     "ml": null,
+     "texte": "une pincée",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "coco-loco",
+   "nom": "Coco loco",
+   "technique": "blender",
+   "verre": "grand tumbler",
+   "garniture": "",
+   "etapes": [
+    "Verser le rhum blanc et le lait de coco dans un blender.",
+    "Ajouter le sucre et le lait, puis des glaçons.",
+    "Mixer quelques secondes.",
+    "Verser dans un grand tumbler et ajouter quelques glaçons."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_blanc",
+     "ml": 20,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "lait_de_coco",
+     "ml": 40,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sucre",
+     "ml": null,
+     "texte": "2 cuillères à café",
+     "optionnel": false
+    },
+    {
+     "ingredient": "lait",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "cold-brew-old-fashioned",
+   "nom": "Cold Brew Old Fashioned",
+   "technique": "au verre",
+   "verre": "verre old fashioned",
+   "garniture": "",
+   "etapes": [
+    "Construire le cocktail directement dans le verre, sur glace.",
+    "Verser le café noir froid, puis le rye et les bitters.",
+    "Remuer pour mélanger."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "cafe_froid",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "rye",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "orange_bitters",
+     "ml": null,
+     "texte": "2 traits",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "creole-cream",
+   "nom": "Creole Cream",
+   "technique": "shaker",
+   "verre": "verre à martini",
+   "garniture": "Une ou deux olives.",
+   "etapes": [
+    "Verser le rhum, le vermouth, la grenadine et le jus de citron dans un shaker et remuer avec de la glace pilée.",
+    "Verser dans un verre à martini.",
+    "Ajouter un trait d'Angostura."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_blanc",
+     "ml": 40,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_blanc",
+     "ml": 20,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "grenadine",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    },
+    {
+     "ingredient": "angostura",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "debonair",
+   "nom": "Debonair",
+   "technique": "mélangé",
+   "verre": "verre à cocktail",
+   "garniture": "Un zeste de citron.",
+   "etapes": [
+    "Remuer tous les ingrédients avec de la glace.",
+    "Filtrer dans un verre rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "liqueur_gingembre",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "scotch",
+     "ml": 75,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "devils-own",
+   "nom": "Devil's Own",
+   "technique": "mélangé",
+   "verre": "coupe",
+   "garniture": "Un zeste de citron.",
+   "etapes": [
+    "Réunir tous les ingrédients dans un verre à mélange avec de la glace.",
+    "Bien remuer et filtrer dans une coupe."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "angostura",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_dry",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "cointreau",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "gin",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "el-presidente",
+   "nom": "El Presidente",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "Un zeste d'orange.",
+   "etapes": [
+    "Verser le rhum, le vermouth, le curaçao orange et le trait de grenadine dans un shaker.",
+    "Ajouter de la glace et bien frapper.",
+    "Filtrer dans un verre à cocktail rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_blanc",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_dry",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "curacao_orange",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "grenadine",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "elderflower-tini",
+   "nom": "Elderflower-tini",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "",
+   "etapes": [
+    "Rafraîchir le verre au congélateur.",
+    "Verser les ingrédients dans l'ordre dans un shaker avec de la glace et frapper.",
+    "Filtrer dans le verre rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 50,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_sureau",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "french-pearl",
+   "nom": "French Pearl",
+   "technique": "shaker",
+   "verre": "coupe",
+   "garniture": "Une grande feuille de menthe, frappée entre les mains puis posée sur le cocktail.",
+   "etapes": [
+    "Verser le gin, le sirop de sucre et le jus de citron vert dans un shaker.",
+    "Ajouter la glace et bien frapper.",
+    "Verser dans une coupe et ajouter le trait d'absinthe."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_de_sucre",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "absinthe",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "gin-sour",
+   "nom": "Gin Sour",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "Exprimer un zeste de citron au-dessus du verre et le déposer dedans.",
+   "etapes": [
+    "Rafraîchir le verre avec de la glace et de l'eau gazeuse.",
+    "Verser le gin, le sirop de sucre, le jus de citron et le blanc d'œuf dans le shaker et frapper 10 secondes sans glace.",
+    "Ajouter la glace et frapper encore 10 secondes.",
+    "Vider le verre, le remplir de glace et y filtrer le cocktail."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 50,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_de_sucre",
+     "ml": 12.5,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "blanc_oeuf",
+     "ml": null,
+     "texte": "un trait",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "hurricane",
+   "nom": "Hurricane",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "Une cerise et une tranche d'ananas.",
+   "etapes": [
+    "Remplir un shaker de glace.",
+    "Ajouter tous les ingrédients liquides et frapper.",
+    "Filtrer dans un verre haut."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_blanc",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "rhum_navy",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_orange",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_ananas",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_passion",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "cordial_citron",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "kansas-city-ice-water",
+   "nom": "Kansas City Ice Water",
+   "technique": "shaker",
+   "verre": "verre à pinte",
+   "garniture": "",
+   "etapes": [
+    "Réunir le gin, la vodka, le jus de citron vert et le triple sec dans un shaker avec de la glace.",
+    "Frapper et filtrer dans un verre à pinte rafraîchi rempli de glace.",
+    "Ajouter le 7 Up et servir."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vodka",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "triple_sec",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "seven_up",
+     "ml": 90,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "martini-royale",
+   "nom": "Martini Royale",
+   "technique": "au verre",
+   "verre": "verre à vin",
+   "garniture": "Un peu de menthe sur le bord du verre.",
+   "etapes": [
+    "Remplir le verre de glaçons.",
+    "Verser le Martini, puis le prosecco.",
+    "Avec une cuillère, retourner doucement la glace de bas en haut, deux fois seulement pour garder les bulles.",
+    "Presser le quartier de citron vert au-dessus du verre et le déposer dedans."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "martini_bianco",
+     "ml": 75,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "prosecco",
+     "ml": 75,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": null,
+     "texte": "1 quartier",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "mexican-mule",
+   "nom": "Mexican Mule",
+   "technique": "au verre",
+   "verre": "mug en cuivre",
+   "garniture": "Des quartiers de citron vert.",
+   "etapes": [
+    "Verser la tequila, le jus de citron vert, les bitters et la ginger beer sur de la glace, dans un verre ou un mug en cuivre.",
+    "Remuer."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "tequila",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "ginger_beer",
+     "ml": 180,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "angostura",
+     "ml": null,
+     "texte": "4 traits",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "mudslide",
+   "nom": "Mudslide",
+   "technique": "shaker",
+   "verre": "verre à fizz",
+   "garniture": "Facultatif : des copeaux de chocolat.",
+   "etapes": [
+    "Verser tous les ingrédients dans un shaker avec de la glace et frapper jusqu'à ce que ce soit bien froid.",
+    "Filtrer dans un verre à fizz rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "liqueur_cafe",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "baileys",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "creme",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "negrumi",
+   "nom": "Negrumi",
+   "technique": "mélangé",
+   "verre": "verre old fashioned",
+   "garniture": "Une tranche de pamplemousse rose.",
+   "etapes": [
+    "Réunir le gin, le Campari et le jus de pamplemousse dans un verre à mélange avec de la glace.",
+    "Remuer jusqu'à ce que ce soit bien froid.",
+    "Filtrer dans un verre old fashioned rempli de gros glaçons."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "gin",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "campari",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_pamplemousse",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "noche-caliente",
+   "nom": "Noche Caliente",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "",
+   "etapes": [
+    "Verser tous les ingrédients dans un shaker et frapper.",
+    "Ajouter quelques feuilles de menthe et servir."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "ricard",
+     "ml": null,
+     "texte": "4 cuillères à café",
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": null,
+     "texte": "2 cuillères à café",
+     "optionnel": false
+    },
+    {
+     "ingredient": "eau_gazeuse",
+     "ml": 105,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sucre",
+     "ml": null,
+     "texte": "2 cuillères à café",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "peach-fizz",
+   "nom": "Peach Fizz",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "",
+   "etapes": [
+    "Givrer le bord d'un verre highball de sucre.",
+    "Remplir un shaker de glace et y verser tout, sauf l'eau gazeuse.",
+    "Frapper jusqu'à ce que ce soit froid.",
+    "Verser dans le verre givré de sucre et compléter avec l'eau gazeuse."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "peach_schnapps",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "sirop_de_sucre",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "eau_gazeuse",
+     "ml": 10,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "peach-martini",
+   "nom": "Peach Martini",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "Si on le souhaite, une tranche de pêche.",
+   "etapes": [
+    "Verser le schnaps à la pêche, la vodka, le jus d'orange, le triple sec et le jus de citron vert dans un shaker.",
+    "Ajouter deux poignées de glace et frapper jusqu'à ce que ce soit froid.",
+    "Filtrer dans un verre à cocktail."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "peach_schnapps",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vodka",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_orange",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "triple_sec",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "ranch-water",
+   "nom": "Ranch Water",
+   "technique": "au verre",
+   "verre": "verre highball",
+   "garniture": "Un quartier de citron vert.",
+   "etapes": [
+    "Remplir un verre highball de glace.",
+    "Ajouter la tequila et le jus de citron vert.",
+    "Compléter avec l'eau gazeuse bien froide (Topo Chico ou autre eau minérale pétillante).",
+    "Remuer délicatement."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "tequila",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron_vert",
+     "ml": 22.5,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "eau_gazeuse",
+     "ml": 120,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "rob-roy",
+   "nom": "Rob Roy",
+   "technique": "mélangé",
+   "verre": "verre à cocktail",
+   "garniture": "Deux cerises à l'eau-de-vie sur une pique.",
+   "etapes": [
+    "Verser tous les ingrédients dans un verre à mélange avec de la glace et remuer.",
+    "Filtrer dans un verre à cocktail rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "scotch",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_rouge",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "angostura",
+     "ml": null,
+     "texte": "3 traits",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "rye-tai",
+   "nom": "Rye Tai",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "",
+   "etapes": [
+    "Réunir le rye et les jus dans un shaker et remplir de glace.",
+    "Frapper jusqu'à ce que ce soit froid.",
+    "Filtrer dans un verre highball rempli de glace pilée.",
+    "Ajouter les bitters sur le dessus."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rye",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_ananas",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "citron",
+     "ml": 25,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "angostura",
+     "ml": null,
+     "texte": "6 à 10 traits",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "sunshine-cocktail",
+   "nom": "Sunshine Cocktail",
+   "technique": "shaker",
+   "verre": "verre à cocktail",
+   "garniture": "",
+   "etapes": [
+    "Bien frapper les ingrédients avec de la glace concassée.",
+    "Filtrer dans un verre à cocktail rafraîchi."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "rhum_blanc",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vermouth_dry",
+     "ml": 15,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_ananas",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "grenadine",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "tequila-slammer",
+   "nom": "Tequila Slammer",
+   "technique": "au verre",
+   "verre": "verre old fashioned",
+   "garniture": "",
+   "etapes": [
+    "Remplir un verre old fashioned de glaçons.",
+    "Verser les ingrédients délicatement pour garder les bulles.",
+    "Taper le verre sur le comptoir pour faire mousser, et boire aussitôt."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "tequila",
+     "ml": 45,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "seven_up",
+     "ml": 150,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "two-one-two",
+   "nom": "Two-One-Two",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "Facultatif : un zeste de pamplemousse ou d'orange.",
+   "etapes": [
+    "Réunir tous les ingrédients dans un shaker et frapper.",
+    "Filtrer finement dans un verre rafraîchi rempli de glace.",
+    "Facultatif : compléter avec de l'eau gazeuse."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "tequila",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "aperol",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "jus_pamplemousse",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "vodka-irish-coffee",
+   "nom": "Vodka Irish Coffee",
+   "technique": "shaker",
+   "verre": "verre old fashioned",
+   "garniture": "Si on le souhaite, de la noix de muscade en poudre saupoudrée.",
+   "etapes": [
+    "Verser le café froid, la vodka, le Baileys et le trait de bitters dans un shaker rempli de glace.",
+    "Frapper pour mélanger.",
+    "Filtrer dans un verre rempli de glace."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "cafe_froid",
+     "ml": 90,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "ketel_one",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "baileys",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "angostura",
+     "ml": null,
+     "texte": "1 trait",
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "whiskey-highball",
+   "nom": "Whiskey Highball",
+   "technique": "au verre",
+   "verre": "verre highball",
+   "garniture": "Facultatif : un zeste ou un quartier de citron.",
+   "etapes": [
+    "Rafraîchir un verre highball et le remplir de glace (de gros glaçons de préférence).",
+    "Ajouter le whiskey et remuer brièvement.",
+    "Compléter avec l'eau gazeuse bien froide.",
+    "Remuer une ou deux fois, très doucement, pour garder les bulles."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "whiskey_americain",
+     "ml": 60,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "eau_gazeuse",
+     "ml": 180,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "white-bear",
+   "nom": "White Bear",
+   "technique": "au verre",
+   "verre": "flûte",
+   "garniture": "Un quartier de citron.",
+   "etapes": [
+    "Facultatif : mettre un peu de glace dans le verre.",
+    "Verser le champagne et la vodka.",
+    "Remuer délicatement."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "champagne",
+     "ml": 100,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "vodka",
+     "ml": 50,
+     "texte": null,
+     "optionnel": false
+    }
+   ]
+  },
+  {
+   "id": "woo-woo",
+   "nom": "Woo Woo",
+   "technique": "shaker",
+   "verre": "verre highball",
+   "garniture": "Un quartier de citron vert.",
+   "etapes": [
+    "Verser les ingrédients dans un shaker avec des glaçons.",
+    "Bien frapper.",
+    "Filtrer dans un verre à cocktail rafraîchi ou dans un verre highball rempli de glace."
+   ],
+   "source": "Opendrinks",
+   "lignes": [
+    {
+     "ingredient": "vodka",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "peach_schnapps",
+     "ml": 30,
+     "texte": null,
+     "optionnel": false
+    },
+    {
+     "ingredient": "cranberry",
+     "ml": 60,
      "texte": null,
      "optionnel": false
     }

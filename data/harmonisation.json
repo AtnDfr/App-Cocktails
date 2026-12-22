@@ -145,7 +145,7 @@
       "categorie": "alcool de base"
     },
     "biere": {
-      "nom": "Bière blonde",
+      "nom": "Bière",
       "categorie": "alcool de base"
     },
     "vermouth_rouge": {
@@ -551,6 +551,42 @@
     "cannelle": {
       "nom": "Cannelle",
       "categorie": "placard"
+    },
+    "vermouth_blanc": {
+      "nom": "Vermouth blanc",
+      "categorie": "liqueur"
+    },
+    "averna": {
+      "nom": "Averna",
+      "categorie": "liqueur"
+    },
+    "becherovka": {
+      "nom": "Becherovka",
+      "categorie": "liqueur"
+    },
+    "rhum_coco": {
+      "nom": "Rhum coco (type Malibu)",
+      "categorie": "liqueur"
+    },
+    "liqueur_gingembre": {
+      "nom": "Liqueur de gingembre",
+      "categorie": "liqueur"
+    },
+    "sirop_erable": {
+      "nom": "Sirop d'érable",
+      "categorie": "placard"
+    },
+    "lait_de_coco": {
+      "nom": "Lait de coco",
+      "categorie": "placard"
+    },
+    "cordial_citron": {
+      "nom": "Cordial de citron",
+      "categorie": "placard"
+    },
+    "jus_pomme": {
+      "nom": "Jus de pomme",
+      "categorie": "soft"
     }
   },
   "ingredients": {
@@ -809,6 +845,34 @@
     "armagnac": {
       "nom": "Armagnac (cognac)",
       "groupe": "cognac"
+    },
+    "martini_bianco": {
+      "nom": "Martini Bianco (vermouth blanc)",
+      "groupe": "vermouth_blanc"
+    },
+    "rhum_navy": {
+      "nom": "Rhum navy (rhum ambré)",
+      "groupe": "rhum_ambre"
+    },
+    "biere_blanche": {
+      "nom": "Bière blanche (bière)",
+      "groupe": "biere"
+    },
+    "soda_citron": {
+      "nom": "Soda au citron (limonade)",
+      "groupe": "limonade"
+    },
+    "cafe_froid": {
+      "nom": "Café froid (café)",
+      "groupe": "cafe"
+    },
+    "ketel_one": {
+      "nom": "Ketel One (vodka)",
+      "groupe": "vodka"
+    },
+    "bulleit": {
+      "nom": "Bulleit (whiskey américain)",
+      "groupe": "whiskey_americain"
     }
   },
   "libelles": {
@@ -1082,6 +1146,102 @@
     },
     "orange peel": {
       "garniture": "zeste d'orange"
+    },
+    "soda": "eau_gazeuse",
+    "sparkling water": "eau_gazeuse",
+    "chilled soda water": "eau_gazeuse",
+    "topo chico": "eau_gazeuse",
+    "maple syrup": "sirop_erable",
+    "apple juice": "jus_pomme",
+    "white vermouth": "vermouth_blanc",
+    "martini": "martini_bianco",
+    "french vermouth": "vermouth_dry",
+    "white beer": "biere_blanche",
+    "whiskey scotch single malt": "scotch",
+    "whiskey": "whiskey_americain",
+    "tonic": "tonic",
+    "splash egg-white": "blanc_oeuf",
+    "rye": "rye",
+    "reposado tequila": "tequila",
+    "blanco tequila": "tequila",
+    "red dubonnet": "dubonnet",
+    "pink grapefruit juice": "jus_pamplemousse",
+    "peychaud's bitters, optional": "peychaud",
+    "navy rum": "rhum_navy",
+    "lime juice, freshly squeezed": "citron_vert",
+    "lemon soda": "soda_citron",
+    "ketel one vodka": "ketel_one",
+    "jack daniel's old no. 7": "jack_daniels",
+    "gum syrup": "sirop_de_sucre",
+    "ground cinnamon": "cannelle",
+    "ginger liqueur": "liqueur_gingembre",
+    "elderflower syrup": "sirop_sureau",
+    "cordial lemon": "cordial_citron",
+    "cold brewed coffee": "cafe_froid",
+    "cold brew coffee": "cafe_froid",
+    "black coffee": "cafe_froid",
+    "coconut rum": "rhum_coco",
+    "coconut milk": "lait_de_coco",
+    "cane sugar": "sucre",
+    "bulleit bourbon or your bourbon of choice": "bulleit",
+    "benedictine d.o.m.": "benedictine",
+    "becherovka": "becherovka",
+    "bailey's irish cream": "baileys",
+    "averna amaro": "averna",
+    "angostura aromatic bitters": "angostura",
+    "wedge of lime": "citron_vert",
+    "ice cubes as required": "glace",
+    "ice cubes": "glace",
+    "ice cube": "glace",
+    "cubed ice": "glace",
+    "crushed ice": "glace",
+    "lemon twist": {
+      "garniture": "zeste de citron"
+    },
+    "yellow wine gum as garnish": {
+      "garniture": "bonbon gélifié jaune"
+    },
+    "pink grapefruit": {
+      "garniture": "tranche de pamplemousse rose"
+    },
+    "peace slices": {
+      "garniture": "tranches de pêche"
+    },
+    "olives": {
+      "garniture": "olives"
+    },
+    "mint to garnish": {
+      "garniture": "menthe"
+    },
+    "mint leaf": {
+      "garniture": "feuille de menthe"
+    },
+    "lime wedge": {
+      "garniture": "quartier de citron vert"
+    },
+    "lemon wedges": {
+      "garniture": "quartiers de citron"
+    },
+    "lemon peel or wedge": {
+      "garniture": "zeste ou quartier de citron"
+    },
+    "ground nutmeg": {
+      "garniture": "noix de muscade"
+    },
+    "garnish: lime wedge": {
+      "garniture": "quartier de citron vert"
+    },
+    "garnish: lime peel": {
+      "garniture": "zeste de citron vert"
+    },
+    "flamed orange zest": {
+      "garniture": "zeste d'orange flambé"
+    },
+    "apple slice": {
+      "garniture": "tranche de pomme"
+    },
+    "apple": {
+      "garniture": "tranche de pomme"
     }
   },
   "par_cocktail": {
@@ -1096,6 +1256,22 @@
     "Ve.N.To|honey mix": "sirop_de_miel_camomille",
     "57 Chevy with a White License Plate|creme de cacao": "creme_de_cacao_blanche",
     "Orgasm|creme de cacao": "creme_de_cacao_blanche",
-    "Poppy Cocktail|creme de cacao": "creme_de_cacao_blanche"
+    "Poppy Cocktail|creme de cacao": "creme_de_cacao_blanche",
+    "Beton|lemon": {
+      "garniture": "quartier de citron"
+    },
+    "White Bear|lemon": {
+      "garniture": "quartier de citron"
+    },
+    "Hurricane|pineapple": {
+      "garniture": "tranche d'ananas"
+    },
+    "El Presidente|orange": {
+      "garniture": "zeste d'orange"
+    },
+    "Whiskey Smash|mint leaves": {
+      "garniture": "branche de menthe"
+    },
+    "Brass Monkey|rum": "rhum_ambre"
   }
 }

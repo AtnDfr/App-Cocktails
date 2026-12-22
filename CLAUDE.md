@@ -29,14 +29,15 @@ Application de cocktails, cadeau d'anniversaire pour le père de l'utilisateur.
 - Les doses non chiffrables restent en texte : « compléter avec… », « quelques feuilles », « un zeste », etc.
 
 ### 2.2 Volume et périmètre
-- Cible : 200 à 250 cocktails, propres et vérifiés, plutôt que 600 approximatifs.
+- Cible initiale : 200 à 250 cocktails, propres et vérifiés, plutôt que 600 approximatifs. **Élargie à la demande de l'utilisateur (2026-12-22)** : ajout d'une sélection Opendrinks → **284 cocktails**, toujours sans doublon.
 - Tous les styles de cocktails, sans filtre selon ses goûts.
 - Pas de doublons ni de variantes quasi identiques.
 
 ### 2.3 Sources des recettes
 - Base de référence : la liste officielle **IBA** (International Bartenders Association, environ 90 cocktails).
 - Complément : une sélection dans **TheCocktailDB** (base et API gratuites, qualité inégale, donc à nettoyer).
-- Éventuellement, plus tard, des recettes ajoutées à la main.
+- **Opendrinks** (https://github.com/alfg/opendrinks, licence **MIT**), ajoutée à la demande de l'utilisateur le 2026-12-22 : base communautaire de 756 recettes ; 45 retenues après tri (doublons par le nom **et** par les ingrédients, shots gadgets, produits introuvables, recettes pour un pichet ou en proportions). La licence est conservée dans `data/raw/opendrinks-LICENSE.txt`.
+- Recettes ajoutées à la main (source « manuel »), voir §10.
 - Import **UNE SEULE FOIS**, puis relecture dans un tableur. L'application ne dépend d'aucune API en direct.
 - **Ne jamais inventer de recette ni de dose.** Une IA peut servir à traduire et harmoniser, mais tout est relu par l'utilisateur.
 
@@ -134,11 +135,12 @@ Tableur `.xlsx` à 3 onglets, versionné dans le dépôt = **source de vérité 
 ## 8. Étape 1 — FAITE : constitution de la base (2026-11-05)
 
 ### Résultat
-- **239 cocktails** = 102 IBA + 136 TheCocktailDB + 1 recette manuelle, dans `data/cocktails.xlsx`, **qui fait foi**.
+- **284 cocktails** = 102 IBA + 136 TheCocktailDB + 45 Opendrinks + 1 recette manuelle, dans `data/cocktails.xlsx`, **qui fait foi**.
 - Liste figée dans `data/selection-validee.json` : la proposition « garder » a été validée (239), puis l'Empellón Cocina's Fat-Washed Mezcal a été retiré (voir plus bas).
 
 ### Fichiers, dans l'ordre de la chaîne
 - `data/raw/iba.json` (102) et `data/raw/thecocktaildb.json` (441) : imports bruts **figés**, faits une seule fois. `npm run fetch:iba` / `fetch:cocktaildb` refusent d'écraser sans `--force`.
+- `data/raw/opendrinks.json` (756, commit `f446f0e`) : import brut figé d'Opendrinks (`scripts/fetch-opendrinks.ts`, à partir d'un clone local). Sélection : `data/selection-opendrinks.json` (45 gardées, 88 écartées avec leur motif, décidées par Claude sur délégation de l'utilisateur). Traductions : `data/traductions/opendrinks.json`. Corrections : `opendrinks_doses` dans `data/corrections.json`. Ajout au tableur : `scripts/migrations/2026-12-opendrinks.ts` (refuse une recette déjà présente).
 - `npm run select` → `data/work/` : classeur et rapport de sélection, proposition de tri (`proposition-selection.json`). Historique de l'étape 1b, plus utilisé ensuite.
 - `scripts/lib/dose.ts` : conversion des doses selon les règles du §2.1 (testée). Toute dose non reconnue → « à vérifier ».
 - `data/corrections.json` : corrections des sources (coquilles, unités manquantes, méthode du Dry Martini non importée), chacune avec son motif.

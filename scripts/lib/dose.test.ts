@@ -61,6 +61,10 @@ describe("parseDose", () => {
     expect(parseDose("2 tsp")).toMatchObject({ kind: "texte", fr: "2 cuillères à café" });
     expect(parseDose("1 Tablespoon")).toMatchObject({ kind: "texte", fr: "1 cuillère à soupe" });
   });
+  it("plage sur des traits ou des cuillères : texte", () => {
+    expect(parseDose("6-10 dashes")).toMatchObject({ kind: "texte", fr: "6 à 10 traits" });
+    expect(parseDose("2-4 teaspoons")).toMatchObject({ kind: "texte", fr: "2 à 4 cuillères à café" });
+  });
   it("unités non convertibles et plages : à vérifier", () => {
     expect(parseDose("2 parts")).toMatchObject({ kind: "a_verifier" });
     expect(parseDose("1 cup")).toMatchObject({ kind: "a_verifier" });

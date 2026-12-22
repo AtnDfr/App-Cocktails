@@ -72,5 +72,19 @@
       "dose": "1 1/2 oz",
       "motif": "unité absente ; toutes les autres doses de la recette sont en oz (arbitrage délégué par l'utilisateur, 2026-11-05)"
     }
+  },
+  "opendrinks_doses": {
+    "Gin Sour|Splash Egg-White": {
+      "dose": "Splash",
+      "motif": "dose et ingrédient collés dans la source (« Splash Egg-White ») : un trait de blanc d'œuf"
+    },
+    "Bullfisher|Ginger Ale": {
+      "dose": "",
+      "motif": "« 1 » sans unité ; les étapes disent de compléter le verre au ginger ale"
+    },
+    "Martini Royale|wedge of lime": {
+      "dose": "1 wedge",
+      "motif": "quantité et unité séparées dans la source : 1 quartier de citron vert, pressé dans le verre"
+    }
   }
 }
