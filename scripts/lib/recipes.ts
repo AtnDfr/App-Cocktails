@@ -16,7 +16,7 @@ export type Harmonisation = {
   groupes: Record<string, Groupe>;
   ingredients: Record<string, { nom: string; groupe: string }>;
   libelles: Record<string, string | { garniture: string }>;
-  par_cocktail: Record<string, string>;
+  par_cocktail: Record<string, string | { garniture: string }>;
 };
 
 export type RecipeLine = {
@@ -28,10 +28,10 @@ export type RecipeLine = {
 export type Recipe = {
   id: string;
   nom: string;
-  source: "IBA" | "TheCocktailDB";
+  source: "IBA" | "TheCocktailDB" | "Opendrinks";
   url: string;
   lignes: RecipeLine[];
-  garnituresDeLignes: string[]; // lignes TheCocktailDB qui sont des garnitures (CLAUDE.md §2.8)
+  garnituresDeLignes: string[]; // lignes TheCocktailDB / Opendrinks qui sont des garnitures (CLAUDE.md §2.8)
   methodeEn: string[];
   garnitureEn: string;
   verreEn: string;
@@ -57,6 +57,16 @@ export function allIngredients(h: Harmonisation): Ingredient[] {
     ...Object.entries(h.groupes).map(([id, g]) => ({ id, nom: g.nom, groupe: id })),
     ...Object.entries(h.ingredients).map(([id, i]) => ({ id, nom: i.nom, groupe: i.groupe })),
   ];
+}
+
+/** Doses Opendrinks : « 1-1/2 oz » → « 1 1/2 oz », barre de fraction ⁄ → /, « 1.5oz oz » → « 1.5 oz ». */
+export function normaliserDoseOd(s: string): string {
+  return s
+    .replace(/\u2044/g, "/")
+    .replace(/(\d)-(\d+\/\d+)/g, "$1 $2")
+    .replace(/(\d)(oz|ml|cl)\b\s*(?:\2\b)?/gi, "$1 $2")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function loadRecipes(): { recipes: Recipe[]; problemes: string[] } {
@@ -125,6 +135,30 @@ export function loadRecipes(): { recipes: Recipe[]; problemes: string[] } {
       id: slug(name), nom: name, source: "TheCocktailDB", url: `https://www.thecocktaildb.com/drink/${idDrink}`,
       lignes, garnituresDeLignes: garn, methodeEn: [d.strInstructions.trim()], garnitureEn: "",
       verreEn: d.strGlass ?? "", instructionsFrSource: (d.strInstructionsFR ?? "").trim(),
+    });
+  }
+
+  // Opendrinks (licence MIT) : recettes retenues dans data/selection-opendrinks.json.
+  const od = readJson("data/raw/opendrinks.json").recettes;
+  const selOd = readJson("data/selection-opendrinks.json").garder as string[];
+  for (const name of selOd) {
+    const r = od.find((x: any) => x.name === name);
+    if (!r) { problemes.push(`Opendrinks : recette introuvable « ${name} »`); continue; }
+    const lignes: RecipeLine[] = [];
+    const garn: string[] = [];
+    for (const ing of r.ingredients as { quantity?: string; measure?: string; ingredient: string }[]) {
+      const libelle = ing.ingredient.trim().replace(/^of\s+/i, "");
+      const measure = normaliserDoseOd(`${ing.quantity ?? ""} ${ing.measure ?? ""}`);
+      const hit = resolve(name, libelle);
+      if (hit === "glace") continue;
+      if (hit && typeof hit === "object") { garn.push(hit.garniture); continue; }
+      const fixed = corr.opendrinks_doses?.[`${name}|${libelle}`]?.dose;
+      const dose = parseDose(fixed ?? measure);
+      lignes.push({ brut: `${measure} ${libelle}`.trim(), libelle, ingredient: hit, dose });
+    }
+    recipes.push({
+      id: slug(name), nom: name, source: "Opendrinks", url: `https://github.com/alfg/opendrinks/blob/master/src/recipes/${r.fichier}`,
+      lignes, garnituresDeLignes: garn, methodeEn: r.directions, garnitureEn: "", verreEn: "", instructionsFrSource: "",
     });
   }
 

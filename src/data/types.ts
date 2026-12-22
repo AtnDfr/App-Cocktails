@@ -28,7 +28,7 @@ export type Cocktail = {
   garniture: string;
   etapes: string[];
   /** « perso » : cocktail créé par l'utilisateur dans l'appli (enregistré dans son navigateur). */
-  source: "IBA" | "TheCocktailDB" | "manuel" | "perso";
+  source: "IBA" | "TheCocktailDB" | "Opendrinks" | "manuel" | "perso";
   lignes: LigneRecette[];
 };
 

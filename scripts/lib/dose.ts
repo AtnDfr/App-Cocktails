@@ -92,7 +92,13 @@ export function parseDose(raw: string): Dose {
   if (range) {
     // « 1-2 oz » : plage sur une dose en ml → à vérifier ; « 3 to 4 pcs » : comptage → texte.
     const after = rest.slice(range[0].length);
-    if (UNITS.some((u) => u.re.test(after))) return { kind: "a_verifier", raw: src, raison: "plage de valeurs" };
+    const u = UNITS.find((x) => x.re.test(after));
+    // « 6-10 dashes », « 2-4 teaspoons » : traits et cuillères restent en texte, plage comprise.
+    if (u && u.mode === "texte") {
+      const fin = readNumber(rest.replace(/^(?:-|–|to\b|or\b|\/)\s*/i, ""));
+      if (fin) return { kind: "texte", raw: src, fr: `${nombreEnTexte(n.value)} à ${nombreEnTexte(fin.value)} ${u.pluriel}` };
+    }
+    if (u) return { kind: "a_verifier", raw: src, raison: "plage de valeurs" };
     return { kind: "texte", raw: src };
   }
   if (COUNT_WORDS.test(rest)) return { kind: "texte", raw: src };

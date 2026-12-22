@@ -1,7 +1,7 @@
 # Mon bar à cocktails
 
 Application web, entièrement en français, pour savoir quels cocktails on peut faire avec ce qu'on a, et quoi acheter ensuite pour en débloquer le plus.
-Elle contient 238 recettes : la liste officielle IBA et une sélection relue de TheCocktailDB. Toutes les doses sont en ml.
+Elle contient 284 recettes : la liste officielle IBA, une sélection relue de TheCocktailDB et d'Opendrinks (licence MIT), et quelques recettes ajoutées à la main. Les doses sont affichées en cl.
 
 ## Utiliser l'application
 
@@ -38,3 +38,9 @@ L'historique de constitution de la base (imports bruts, sélection, harmonisatio
 ## Publication sur GitHub Pages
 
 À faire une seule fois : dans le dépôt, **Settings → Pages → Source : « GitHub Actions »**. Le workflow `.github/workflows/pages.yml` publie ensuite l'appli à chaque push sur `main`.
+
+## Crédits
+
+- Recettes officielles : [IBA](https://iba-world.com).
+- [TheCocktailDB](https://www.thecocktaildb.com).
+- [Opendrinks](https://github.com/alfg/opendrinks), sous licence MIT (© 2019 Alfred Gutierrez, voir `data/raw/opendrinks-LICENSE.txt`).

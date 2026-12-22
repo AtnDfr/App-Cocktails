@@ -3,7 +3,7 @@ import { auHasard, doseAffichee, enCl, PORTIONS } from "../logic/portions.ts";
 import { useBar } from "./contexte.tsx";
 import { lien } from "./routes.ts";
 
-const SOURCES: Record<string, string> = { IBA: "Recette officielle IBA", TheCocktailDB: "TheCocktailDB", manuel: "Recette perso", perso: "Ma recette" };
+const SOURCES: Record<string, string> = { IBA: "Recette officielle IBA", TheCocktailDB: "TheCocktailDB", Opendrinks: "Opendrinks", manuel: "Recette perso", perso: "Ma recette" };
 
 /** « Cointreau (triple sec) » → { principal: "Cointreau", precision: "triple sec" }. */
 function decouper(nom: string): { principal: string; precision?: string } {

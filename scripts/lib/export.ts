@@ -62,7 +62,7 @@ export async function lireTableur(chemin = "data/cocktails.xlsx"): Promise<{ don
     if (!id || !r["nom"]) { erreurs.push(`${ctx} : identifiant ou nom vide`); continue; }
     if (cocktailIds.has(id)) erreurs.push(`${ctx} : identifiant en double « ${id} »`);
     const source = r["source"] as Cocktail["source"];
-    if (!["IBA", "TheCocktailDB", "manuel"].includes(source)) erreurs.push(`${ctx} : source inconnue « ${source} »`);
+    if (!["IBA", "TheCocktailDB", "Opendrinks", "manuel"].includes(source)) erreurs.push(`${ctx} : source inconnue « ${source} »`);
     const etapes = r["étapes"].split("\n").map((e) => e.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
     if (!etapes.length) erreurs.push(`${ctx} : aucune étape`);
     const c: Cocktail = { id, nom: r["nom"], technique: r["technique"], verre: r["verre"], garniture: r["garniture"], etapes, source, lignes: [] };
